@@ -37,6 +37,7 @@ export const Header: React.FC = () => {
     { name: 'Biens d\'Exception', href: '/biens' },
     { name: 'Notre Expertise', href: '/a-propos' },
     { name: 'Contact', href: '/contact' },
+    { name: 'Espace Admin', href: '/admin' },
   ];
 
   return (

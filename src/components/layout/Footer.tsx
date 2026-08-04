@@ -61,6 +61,9 @@ export const Footer: React.FC = () => {
               <li>
                 <Link href="/contact" className="hover:text-gold-400 transition-colors">Nous Contacter</Link>
               </li>
+              <li>
+                <Link href="/admin" className="text-gold-400 font-semibold hover:underline">Espace Administration (Démo)</Link>
+              </li>
             </ul>
           </div>
 
