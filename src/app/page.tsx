@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PROPERTIES_DATA, AGENCY_STATS, CLIENT_REVIEWS } from '@/data/properties';
@@ -9,8 +9,7 @@ import { SearchBar } from '@/components/ui/SearchBar';
 import { CountUpStat } from '@/components/ui/CountUpStat';
 import { MarketStatsChart } from '@/components/charts/MarketStatsChart';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
-import { ArrowDown, Sparkles, Star, ChevronRight, Building, Award, ShieldCheck, ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ArrowDown, Sparkles, Star, ChevronRight, ArrowRight } from 'lucide-react';
 
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState<'Tous' | 'Villa' | 'Penthouse'>('Tous');
@@ -20,12 +19,10 @@ export default function HomePage() {
     return item.type === activeTab;
   });
 
-  const heroHeadlineWords = "L'Immobilier d'Exception à Oran".split(" ");
-
   return (
     <div className="space-y-24 pb-20 overflow-x-hidden">
       
-      {/* SECTION 1: HERO ANIMÉ */}
+      {/* SECTION 1: HERO ANIMÉ — Uses CSS animations instead of framer-motion for SSR safety */}
       <section className="relative min-h-[90vh] flex flex-col justify-between pt-12 pb-16 overflow-hidden">
         
         {/* Background Image with Ken Burns Slow Zoom Effect */}
@@ -46,41 +43,24 @@ export default function HomePage() {
           
           <div className="max-w-3xl space-y-6 text-center md:text-left mx-auto md:mx-0">
             
-            {/* Top Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-dark-800/80 backdrop-blur-md border border-gold-500/30 text-gold-600 dark:text-gold-400 text-xs font-semibold uppercase tracking-widest shadow-gold"
-            >
+            {/* Top Badge — CSS animation */}
+            <div className="animate-fade-in-down inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-dark-800/80 backdrop-blur-md border border-gold-500/30 text-gold-600 dark:text-gold-400 text-xs font-semibold uppercase tracking-widest shadow-gold">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Agence Immobilière Leader à Oran</span>
-            </motion.div>
+            </div>
 
-            {/* Headline with Stagger Animation */}
+            {/* Headline — CSS animation with staggered delays */}
             <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
-              {heroHeadlineWords.map((word, i) => (
-                <motion.span
-                  key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 * i }}
-                  className={word === "d'Exception" ? "text-gradient-gold inline-block" : "inline-block mr-3"}
-                >
-                  {word}
-                </motion.span>
-              ))}
+              <span className="animate-fade-in-up animation-delay-100 inline-block mr-3">L&apos;Immobilier</span>
+              <span className="animate-fade-in-up animation-delay-200 text-gradient-gold inline-block mr-3">d&apos;Exception</span>
+              <span className="animate-fade-in-up animation-delay-300 inline-block mr-3">à</span>
+              <span className="animate-fade-in-up animation-delay-400 inline-block mr-3">Oran</span>
             </h1>
 
-            {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="text-base sm:text-xl text-slate-600 dark:text-slate-300 font-light leading-relaxed max-w-2xl"
-            >
-              Villas contemporaines à Canastel, Penthouses à Akid Lotfi & propriétés de prestige. Une expertise fondée sur les données réelles du marché oranais.
-            </motion.p>
+            {/* Subtitle — CSS animation */}
+            <p className="animate-fade-in-up animation-delay-500 text-base sm:text-xl text-slate-600 dark:text-slate-300 font-light leading-relaxed max-w-2xl">
+              Villas contemporaines à Canastel, Penthouses à Akid Lotfi &amp; propriétés de prestige. Une expertise fondée sur les données réelles du marché oranais.
+            </p>
           </div>
         </div>
 
@@ -89,21 +69,13 @@ export default function HomePage() {
           <SearchBar />
         </div>
 
-        {/* Animated Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 1 }}
-          className="relative z-10 flex flex-col items-center justify-center mt-8 text-slate-400 dark:text-slate-500"
-        >
-          <span className="text-[10px] uppercase tracking-widest mb-1 font-semibold">Découvrir l'Agence</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-          >
+        {/* Animated Scroll Indicator — CSS animation */}
+        <div className="relative z-10 flex flex-col items-center justify-center mt-8 text-slate-400 dark:text-slate-500">
+          <span className="text-[10px] uppercase tracking-widest mb-1 font-semibold">Découvrir l&apos;Agence</span>
+          <div className="animate-gentle-bounce">
             <ArrowDown className="w-4 h-4 text-gold-500" />
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
       </section>
 
@@ -113,13 +85,13 @@ export default function HomePage() {
         <RevealOnScroll direction="up">
           <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
             <span className="text-xs uppercase tracking-widest font-bold text-gold-500">
-              Expertise & Chiffres Clés
+              Expertise &amp; Chiffres Clés
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-              Une présence leader sur la Wilaya d'Oran
+              Une présence leader sur la Wilaya d&apos;Oran
             </h2>
             <p className="text-slate-600 dark:text-slate-400 text-sm">
-              Plus de 20 années d'expérience combinée dans l'immobilier d'habitation et d'investissement.
+              Plus de 20 années d&apos;expérience combinée dans l&apos;immobilier d&apos;habitation et d&apos;investissement.
             </p>
           </div>
         </RevealOnScroll>
@@ -206,7 +178,7 @@ export default function HomePage() {
               La Confiance de nos Clients
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold">
-              Ce que disent nos acquéreurs & vendeurs
+              Ce que disent nos acquéreurs &amp; vendeurs
             </h2>
           </div>
 
@@ -221,7 +193,7 @@ export default function HomePage() {
                       ))}
                     </div>
                     <p className="text-slate-300 text-sm italic leading-relaxed">
-                      "{review.comment}"
+                      &quot;{review.comment}&quot;
                     </p>
                   </div>
 
@@ -252,10 +224,10 @@ export default function HomePage() {
           <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-700 text-white relative overflow-hidden shadow-gold flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="space-y-3 max-w-2xl text-center lg:text-left">
               <h2 className="font-serif text-3xl sm:text-4xl font-bold">
-                Vous souhaitez vendre un bien d'exception à Oran ?
+                Vous souhaitez vendre un bien d&apos;exception à Oran ?
               </h2>
               <p className="text-gold-100 text-sm leading-relaxed">
-                Bénéficiez d'une estimation confidentielle basée sur les transactions récentes de votre quartier (Canastel, Akid, Point du Jour...).
+                Bénéficiez d&apos;une estimation confidentielle basée sur les transactions récentes de votre quartier (Canastel, Akid, Point du Jour...).
               </p>
             </div>
 

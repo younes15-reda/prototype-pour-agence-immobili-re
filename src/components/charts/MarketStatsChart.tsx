@@ -12,7 +12,7 @@ import {
 } from 'recharts';
 import { MARKET_EVOLUTION_DATA } from '@/data/properties';
 import { TrendingUp, BarChart3, Activity } from 'lucide-react';
-import { motion } from 'framer-motion';
+
 
 export const MarketStatsChart: React.FC = () => {
   const [metric, setMetric] = useState<'ventes' | 'prixMoyen'>('ventes');

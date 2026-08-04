@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { CountUpStat } from '@/components/ui/CountUpStat';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import { Award, ShieldCheck, TrendingUp, Users, CheckCircle, Sparkles, Building2, MapPin } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 const TIMELINE_EVENTS = [
   {
@@ -61,13 +60,12 @@ export default function AboutPage() {
       {/* HERO SECTION */}
       <section className="relative py-20 overflow-hidden bg-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6 text-center">
-          <motion.span
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-widest border border-gold-500/30"
+          <span
+            className="animate-fade-in-down inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-widest border border-gold-500/30"
           >
-            <Sparkles className="w-3.5 h-3.5" /> Notre Histoire & Expertise
-          </motion.span>
+            <Sparkles className="w-3.5 h-3.5" /> Notre Histoire &amp; Expertise
+          </span>
+
 
           <h1 className="font-serif text-4xl sm:text-6xl font-bold tracking-tight max-w-4xl mx-auto">
             Vingt ans d'Excellence Immobilière au Cœur d'Oran

@@ -1,8 +1,6 @@
 'use client';
 
-import React from 'react';
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 interface RevealOnScrollProps {
   children: React.ReactNode;
@@ -19,42 +17,60 @@ export const RevealOnScroll: React.FC<RevealOnScrollProps> = ({
   duration = 0.6,
   className = '',
 }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
 
-  const getVariants = () => {
-    let x = 0;
-    let y = 0;
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
-    if (direction === 'up') y = 40;
-    if (direction === 'down') y = -40;
-    if (direction === 'left') x = 40;
-    if (direction === 'right') x = -40;
+  useEffect(() => {
+    if (!hasMounted) return;
 
-    return {
-      hidden: { opacity: 0, x, y },
-      visible: {
-        opacity: 1,
-        x: 0,
-        y: 0,
-        transition: {
-          duration,
-          delay,
-          ease: [0.25, 0.1, 0.25, 1], // Natural cubic bezier
-        },
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
       },
-    };
+      { threshold: 0.1, rootMargin: '-40px' }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => observer.disconnect();
+  }, [hasMounted]);
+
+  // Get initial transform based on direction
+  const getTransform = () => {
+    if (direction === 'up') return 'translateY(30px)';
+    if (direction === 'down') return 'translateY(-30px)';
+    if (direction === 'left') return 'translateX(30px)';
+    if (direction === 'right') return 'translateX(-30px)';
+    return 'none';
   };
 
+  // SSR fallback: always render children visible, no opacity:0
+  const style: React.CSSProperties = hasMounted
+    ? {
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'none' : getTransform(),
+        transition: `opacity ${duration}s cubic-bezier(0.25, 0.1, 0.25, 1) ${delay}s, transform ${duration}s cubic-bezier(0.25, 0.1, 0.25, 1) ${delay}s`,
+      }
+    : {
+        // On the server (or before mount), render fully visible
+        // This prevents the "blank page" issue on GitHub Pages
+        opacity: 1,
+        transform: 'none',
+      };
+
   return (
-    <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
-      variants={getVariants()}
-      className={className}
-    >
+    <div ref={ref} className={className} style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 };

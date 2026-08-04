@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import CountUp from 'react-countup';
-import { useInView, motion } from 'framer-motion';
 import { Award, Building2, TrendingUp, MapPin, ShieldCheck, Users } from 'lucide-react';
 
 interface CountUpStatProps {
@@ -31,15 +30,32 @@ export const CountUpStat: React.FC<CountUpStatProps> = ({
   iconName,
   description,
 }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-40px' });
+  const ref = useRef<HTMLDivElement>(null);
+  const [isInView, setIsInView] = useState(false);
   const IconComponent = iconMap[iconName] || Building2;
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1, rootMargin: '-40px' }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <motion.div
+    <div
       ref={ref}
-      whileHover={{ y: -6, transition: { duration: 0.2 } }}
-      className="p-6 sm:p-8 rounded-2xl bg-white/70 dark:bg-dark-800/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/50 shadow-luxury dark:shadow-luxury-dark transition-all duration-300 group"
+      className="p-6 sm:p-8 rounded-2xl bg-white/70 dark:bg-dark-800/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/50 shadow-luxury dark:shadow-luxury-dark transition-all duration-300 group hover:-translate-y-1.5"
     >
       <div className="flex items-center justify-between mb-4">
         <div className="w-12 h-12 rounded-xl bg-gold-500/10 dark:bg-gold-500/20 text-gold-600 dark:text-gold-400 flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
@@ -69,6 +85,6 @@ export const CountUpStat: React.FC<CountUpStatProps> = ({
           {description}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 };

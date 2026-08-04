@@ -4,8 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Property } from '@/data/properties';
-import { MapPin, Maximize2, BedDouble, Bath, ArrowUpRight, Sparkles } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { MapPin, Maximize2, BedDouble, Bath, ArrowUpRight } from 'lucide-react';
 
 interface PropertyCardProps {
   property: Property;
@@ -13,12 +12,7 @@ interface PropertyCardProps {
 
 export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.4 }}
+    <div
       className="group rounded-3xl bg-white dark:bg-dark-800 border border-slate-200/80 dark:border-slate-700/60 overflow-hidden shadow-luxury dark:shadow-luxury-dark hover:shadow-2xl hover:border-gold-500/40 transition-all duration-500 flex flex-col h-full"
     >
       {/* Image Container */}
@@ -123,6 +117,6 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
           <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
         </Link>
       </div>
-    </motion.div>
+    </div>
   );
 };

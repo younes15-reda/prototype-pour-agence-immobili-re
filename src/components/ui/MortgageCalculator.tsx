@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import CountUp from 'react-countup';
 import { Calculator, DollarSign, Calendar, Percent, Sparkles, CheckCircle2 } from 'lucide-react';
-import { motion } from 'framer-motion';
+
 
 interface MortgageCalculatorProps {
   initialPrice?: number;

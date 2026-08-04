@@ -6,7 +6,6 @@ import { PROPERTIES_DATA, Property } from '@/data/properties';
 import { PropertyCard } from '@/components/ui/PropertyCard';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import { SlidersHorizontal, RefreshCw, Search, Building2, MapPin, DollarSign, Filter } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 function PropertyCatalogueContent() {
   const searchParams = useSearchParams();
@@ -187,13 +186,11 @@ function PropertyCatalogueContent() {
             </button>
           </div>
         ) : (
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <AnimatePresence>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredProperties.map((property) => (
                 <PropertyCard key={property.id} property={property} />
               ))}
-            </AnimatePresence>
-          </motion.div>
+          </div>
         )}
       </div>
 

@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Building2, Sun, Moon, Menu, X, PhoneCall, ChevronRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 export const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -82,11 +81,7 @@ export const Header: React.FC = () => {
                 >
                   {link.name}
                   {isActive && (
-                    <motion.div
-                      layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold-500 rounded-full"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
+                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold-500 rounded-full" />
                   )}
                 </Link>
               );
@@ -132,41 +127,36 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white dark:bg-dark-900 border-b border-slate-200 dark:border-slate-800 px-6 py-6"
+      {/* Mobile Drawer — CSS transitions instead of framer-motion */}
+      <div
+        className={`md:hidden bg-white dark:bg-dark-900 border-b border-slate-200 dark:border-slate-800 px-6 overflow-hidden transition-all duration-300 ease-in-out ${
+          mobileMenuOpen ? 'max-h-96 py-6 opacity-100' : 'max-h-0 py-0 opacity-0'
+        }`}
+      >
+        <nav className="flex flex-col gap-4">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className={`text-base font-medium flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800 ${
+                pathname === link.href ? 'text-gold-500 font-semibold' : 'text-slate-700 dark:text-slate-200'
+              }`}
+            >
+              <span>{link.name}</span>
+              <ChevronRight className="w-4 h-4 text-slate-400" />
+            </Link>
+          ))}
+          <Link
+            href="/contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className="mt-4 w-full text-center py-3 rounded-xl bg-gold-500 text-white font-medium text-sm flex items-center justify-center gap-2 shadow-gold"
           >
-            <nav className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`text-base font-medium flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800 ${
-                    pathname === link.href ? 'text-gold-500 font-semibold' : 'text-slate-700 dark:text-slate-200'
-                  }`}
-                >
-                  <span>{link.name}</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
-                </Link>
-              ))}
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-4 w-full text-center py-3 rounded-xl bg-gold-500 text-white font-medium text-sm flex items-center justify-center gap-2 shadow-gold"
-              >
-                <PhoneCall className="w-4 h-4" />
-                <span>Estimation Gratuite</span>
-              </Link>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <PhoneCall className="w-4 h-4" />
+            <span>Estimation Gratuite</span>
+          </Link>
+        </nav>
+      </div>
     </header>
   );
 };

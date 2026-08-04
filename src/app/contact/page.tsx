@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, MessageSquare, Building2, ShieldCheck } from 'lucide-react';
-import { motion } from 'framer-motion';
+
 
 export default function ContactPage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -41,10 +41,8 @@ export default function ContactPage() {
           </div>
 
           {formSubmitted ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="p-8 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-500/30 text-center space-y-4"
+            <div
+              className="animate-fade-in p-8 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-500/30 text-center space-y-4"
             >
               <div className="w-16 h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-lg">
                 <CheckCircle2 className="w-8 h-8" />
@@ -59,7 +57,7 @@ export default function ContactPage() {
               >
                 Envoyer un autre message
               </button>
-            </motion.div>
+            </div>
           ) : (
             <form
               onSubmit={(e) => {
