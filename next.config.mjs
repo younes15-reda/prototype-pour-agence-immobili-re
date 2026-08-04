@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
+  basePath: '/prototype-pour-agence-immobili-re',
   images: {
     unoptimized: true,
     remotePatterns: [
