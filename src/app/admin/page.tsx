@@ -197,7 +197,7 @@ export default function AdminDashboardPage() {
     });
   }, [properties, propertySearch, propertyTypeFilter]);
 
-  const COLORS = ['#C5A059', '#1E293B', '#10B981', '#3B82F6', '#F59E0B'];
+  const COLORS = ['#E86F52', '#0F1F1C', '#10B981', '#3B82F6', '#B8432B'];
 
   return (
     <div className="min-h-screen bg-slate-100 dark:bg-dark-900 text-slate-900 dark:text-slate-100 flex flex-col font-sans">
@@ -422,8 +422,8 @@ export default function AdminDashboardPage() {
                     <AreaChart data={MOCK_TRAFFIC_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                       <defs>
                         <linearGradient id="colorViews" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#C5A059" stopOpacity={0.4} />
-                          <stop offset="95%" stopColor="#C5A059" stopOpacity={0.0} />
+                          <stop offset="5%" stopColor="#E86F52" stopOpacity={0.4} />
+                          <stop offset="95%" stopColor="#B8432B" stopOpacity={0.0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(150, 150, 150, 0.15)" />
@@ -431,14 +431,14 @@ export default function AdminDashboardPage() {
                       <YAxis stroke="#94A3B8" fontSize={12} tickLine={false} axisLine={false} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: 'rgba(15, 20, 28, 0.9)',
+                          backgroundColor: 'rgba(15, 31, 28, 0.94)',
                           borderRadius: '12px',
-                          borderColor: 'rgba(197, 160, 89, 0.3)',
+                          borderColor: 'rgba(232, 111, 82, 0.35)',
                           color: '#fff',
                           fontSize: '13px',
                         }}
                       />
-                      <Area type="monotone" dataKey="vues" stroke="#C5A059" strokeWidth={3} fillOpacity={1} fill="url(#colorViews)" />
+                      <Area type="monotone" dataKey="vues" stroke="#E86F52" strokeWidth={3} fillOpacity={1} fill="url(#colorViews)" />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
@@ -746,7 +746,7 @@ export default function AdminDashboardPage() {
                         <XAxis dataKey="neighborhood" stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
                         <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
                         <Tooltip formatter={(val: any) => [`${val.toLocaleString('fr-FR')} DA/m²`, 'Prix Moyen']} />
-                        <Bar dataKey="priceM2" fill="#C5A059" radius={[8, 8, 0, 0]} />
+                        <Bar dataKey="priceM2" fill="#E86F52" radius={[8, 8, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>

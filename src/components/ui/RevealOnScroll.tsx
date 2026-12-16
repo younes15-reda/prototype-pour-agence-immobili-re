@@ -14,19 +14,27 @@ export const RevealOnScroll: React.FC<RevealOnScrollProps> = ({
   children,
   delay = 0,
   direction = 'up',
-  duration = 0.6,
+  duration = 0.65,
   className = '',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [hasMounted, setHasMounted] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     setHasMounted(true);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setReducedMotion(true);
+      setIsVisible(true);
+    }
   }, []);
 
   useEffect(() => {
-    if (!hasMounted) return;
+    if (!hasMounted || reducedMotion) return;
+
+    const el = ref.current;
+    if (!el) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -35,38 +43,32 @@ export const RevealOnScroll: React.FC<RevealOnScrollProps> = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: '-40px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
+    observer.observe(el);
     return () => observer.disconnect();
-  }, [hasMounted]);
+  }, [hasMounted, reducedMotion]);
 
-  // Get initial transform based on direction
   const getTransform = () => {
-    if (direction === 'up') return 'translateY(30px)';
-    if (direction === 'down') return 'translateY(-30px)';
-    if (direction === 'left') return 'translateX(30px)';
-    if (direction === 'right') return 'translateX(-30px)';
+    if (direction === 'up') return 'translate3d(0, 22px, 0)';
+    if (direction === 'down') return 'translate3d(0, -22px, 0)';
+    if (direction === 'left') return 'translate3d(22px, 0, 0)';
+    if (direction === 'right') return 'translate3d(-22px, 0, 0)';
     return 'none';
   };
 
-  // SSR fallback: always render children visible, no opacity:0
-  const style: React.CSSProperties = hasMounted
-    ? {
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'none' : getTransform(),
-        transition: `opacity ${duration}s cubic-bezier(0.25, 0.1, 0.25, 1) ${delay}s, transform ${duration}s cubic-bezier(0.25, 0.1, 0.25, 1) ${delay}s`,
-      }
-    : {
-        // On the server (or before mount), render fully visible
-        // This prevents the "blank page" issue on GitHub Pages
-        opacity: 1,
-        transform: 'none',
-      };
+  const style: React.CSSProperties =
+    hasMounted && !reducedMotion
+      ? {
+          opacity: isVisible ? 1 : 0,
+          transform: isVisible ? 'translate3d(0, 0, 0)' : getTransform(),
+          transition: `opacity ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, transform ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
+        }
+      : {
+          opacity: 1,
+          transform: 'none',
+        };
 
   return (
     <div ref={ref} className={className} style={style}>

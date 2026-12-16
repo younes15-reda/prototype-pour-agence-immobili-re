@@ -25,11 +25,14 @@ export interface Property {
     dpe?: 'A+' | 'A' | 'B' | 'C';
   };
   mainImage: string;
+  mobileImage?: string;
   gallery: string[];
   description: string;
   highlights: string[];
   yearBuilt: number;
 }
+
+const BASE = '/prototype-pour-agence-immobili-re/images';
 
 export const PROPERTIES_DATA: Property[] = [
   {
@@ -57,27 +60,28 @@ export const PROPERTIES_DATA: Property[] = [
       garden: true,
       dpe: 'A+',
     },
-    mainImage: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1600&q=80',
+    mainImage: `${BASE}/hero-villa.webp`,
+    mobileImage: `${BASE}/hero-villa-mobile.webp`,
     gallery: [
-      'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80'
+      `${BASE}/hero-villa.webp`,
+      `${BASE}/interior-living.webp`,
+      `${BASE}/penthouse-akid.webp`,
+      `${BASE}/og-architecture.webp`,
     ],
-    description: 'Située sur les hauteurs très prisées de Canastel, cette demeure contemporaine d\'exception offre des prestations de très haut standing. Architecture épurée aux lignes méditerranéennes, vastes pièces de vie baignées de lumière avec baies vitrées toute hauteur donnant sur la baie d\'Oran. Cuisine ultra-moderne, suite parentale de 80m² avec dressing et spa privé, jardin paysagé avec piscine à débordement chauffée.',
+    description:
+      'Située sur les hauteurs très prisées de Canastel, cette demeure contemporaine d\'exception offre des prestations de très haut standing. Architecture épurée aux lignes méditerranéennes, vastes pièces de vie baignées de lumière avec baies vitrées toute hauteur donnant sur la baie d\'Oran. Cuisine ultra-moderne, suite parentale de 80m² avec dressing et spa privé, jardin paysagé avec piscine à débordement chauffée.',
     highlights: [
       'Vue imprenable sur la baie d\'Oran',
       'Domotique intégrée & sécurité 24/7',
       'Piscine à débordement chauffée',
-      'Sous-sol aménagé avec salle de cinéma & garage 4 véhicules'
+      'Sous-sol aménagé avec salle de cinéma & garage 4 véhicules',
     ],
-    yearBuilt: 2023
+    yearBuilt: 2023,
   },
   {
     id: 'prop-02',
     title: 'Penthouse Royal Akid Lotfi',
-    subtitle: 'Terrasse suspended 180m² avec vue dégagée',
+    subtitle: 'Terrasse suspendue 180m² avec vue dégagée',
     type: 'Penthouse',
     status: 'Nouveau',
     price: 95000000,
@@ -98,26 +102,28 @@ export const PROPERTIES_DATA: Property[] = [
       floor: 12,
       dpe: 'A',
     },
-    mainImage: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80',
+    mainImage: `${BASE}/penthouse-akid.webp`,
+    mobileImage: `${BASE}/penthouse-akid-mobile.webp`,
     gallery: [
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80'
+      `${BASE}/penthouse-akid.webp`,
+      `${BASE}/interior-living.webp`,
+      `${BASE}/og-architecture.webp`,
+      `${BASE}/hero-villa.webp`,
     ],
-    description: 'Au dernier étage d\'une résidence sécurisée de haut prestige à Akid Lotfi, ce penthouse déploie des prestations rares sur le marché oranais. Séjour cathédrale de 90m², finitions en marbre d\'Italie et boiseries nobles. Immense terrasse aménagée avec jacuzzi privatifs et coin barbecue orienté coucher de soleil.',
+    description:
+      'Au dernier étage d\'une résidence sécurisée de haut prestige à Akid Lotfi, ce penthouse déploie des prestations rares sur le marché oranais. Séjour cathédrale de 90m², finitions en pierre naturelle et boiseries nobles. Immense terrasse aménagée orientée coucher de soleil.',
     highlights: [
       'Accès ascenseur privé sécurisé par badge',
       'Terrasse à 360° sur toute la ville',
-      'Jacuzzi extérieur & espace solarium',
-      'Deux places de parking en sous-sol'
+      'Solarium & salon d’extérieur minéral',
+      'Deux places de parking en sous-sol',
     ],
-    yearBuilt: 2022
+    yearBuilt: 2022,
   },
   {
     id: 'prop-03',
     title: 'Résidence Contemporaine Point du Jour',
-    subtitle: 'Appartement Haut Standing F5 avec finitions italiennes',
+    subtitle: 'Appartement Haut Standing F5 avec finitions architecturales',
     type: 'Appartement',
     status: 'A vendre',
     price: 48000000,
@@ -137,24 +143,26 @@ export const PROPERTIES_DATA: Property[] = [
       floor: 5,
       dpe: 'B',
     },
-    mainImage: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=80',
+    mainImage: `${BASE}/interior-living.webp`,
+    mobileImage: `${BASE}/interior-living-mobile.webp`,
     gallery: [
-      'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600566753086-37f13fb0977c?auto=format&fit=crop&w=1200&q=80'
+      `${BASE}/interior-living.webp`,
+      `${BASE}/penthouse-akid.webp`,
+      `${BASE}/haussmann-courbet.webp`,
     ],
-    description: 'Superbe appartement F5 spacieux et lumineux situé au cœur du quartier résidentiel du Point du Jour. Climatisation centralisée, isolation phonique et thermique haut de gamme, cuisine équipée allemande et suite parentale avec balcon privé.',
+    description:
+      'Superbe appartement F5 spacieux et lumineux situé au cœur du quartier résidentiel du Point du Jour. Climatisation centralisée, isolation phonique et thermique haut de gamme, cuisine équipée et suite parentale avec balcon privé.',
     highlights: [
       'Proximité immédiate des axes majeurs & écoles',
       'Gardiennage 24/7 & vidéosurveillance',
-      'Résidence calme avec espaces verts'
+      'Résidence calme avec espaces verts',
     ],
-    yearBuilt: 2021
+    yearBuilt: 2021,
   },
   {
     id: 'prop-04',
     title: 'Villa Architecturale Les Dunes',
-    subtitle: 'Jardin tropical, piscine privée & finitions bronze',
+    subtitle: 'Moucharabieh terracotta, bassin privé & architecture côtière',
     type: 'Villa',
     status: 'Exclusivité',
     price: 210000000,
@@ -163,7 +171,7 @@ export const PROPERTIES_DATA: Property[] = [
       neighborhood: 'Les Dunes',
       city: 'Ain El Turk',
       wilaya: 'Oran (31)',
-      coordinates: { lat: 35.748, lng: -0.760 },
+      coordinates: { lat: 35.748, lng: -0.76 },
     },
     features: {
       surface: 820,
@@ -176,25 +184,27 @@ export const PROPERTIES_DATA: Property[] = [
       garden: true,
       dpe: 'A+',
     },
-    mainImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80',
+    mainImage: `${BASE}/villa-dunes.webp`,
+    mobileImage: `${BASE}/villa-dunes-mobile.webp`,
     gallery: [
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'
+      `${BASE}/villa-dunes.webp`,
+      `${BASE}/hero-villa.webp`,
+      `${BASE}/interior-living.webp`,
     ],
-    description: 'Une véritable œuvre d\'art architecturale nichée aux Dunes, bordant le littoral. Conçue par un cabinet renommé, elle marie la chaleur du bois noble avec la structure en béton lissé et verre feuilleté. Espace bien-être, hammam traditionnel marocain réinventé et accès privé direct à la plage.',
+    description:
+      'Une œuvre architecturale nichée aux Dunes, bordant le littoral. Conçue autour de volumes de béton minéral et d’un brise-soleil en terre cuite perforée, elle offre une fraîcheur naturelle, un bassin miroir et un accès privé vers la plage.',
     highlights: [
       'Accès plage direct à pied',
-      'Hammam traditionnel & sauna',
+      'Brise-soleil bioclimatique en terre cuite',
       'Système solaire photovoltaïque haute efficacité',
-      'Deux studios de service indépendants'
+      'Deux studios de service indépendants',
     ],
-    yearBuilt: 2024
+    yearBuilt: 2024,
   },
   {
     id: 'prop-05',
     title: 'Espace Commercial Prime Millénium',
-    subtitle: 'Showroom prestige sur grande avenue très passante',
+    subtitle: 'Galerie showroom double hauteur sur grande avenue',
     type: 'Local Commercial',
     status: 'A vendre',
     price: 135000000,
@@ -203,7 +213,7 @@ export const PROPERTIES_DATA: Property[] = [
       neighborhood: 'Millénium',
       city: 'Oran',
       wilaya: 'Oran (31)',
-      coordinates: { lat: 35.698, lng: -0.590 },
+      coordinates: { lat: 35.698, lng: -0.59 },
     },
     features: {
       surface: 450,
@@ -213,18 +223,20 @@ export const PROPERTIES_DATA: Property[] = [
       garage: true,
       dpe: 'A',
     },
-    mainImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80',
+    mainImage: `${BASE}/commercial-millenium.webp`,
+    mobileImage: `${BASE}/commercial-millenium-mobile.webp`,
     gallery: [
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=80'
+      `${BASE}/commercial-millenium.webp`,
+      `${BASE}/og-architecture.webp`,
     ],
-    description: 'Emplacement N°1 ultra commercial sur le boulevard principal du quartier Millénium. Façade vitrée de 18 mètres linéaires, idéale pour siège de banque, agence de luxe ou showroom automobile/mode.',
+    description:
+      'Emplacement stratégique sur le boulevard principal du quartier Millénium. Façade vitrée double hauteur avec colonnade en pierre calcaire cannelée, idéale pour siège de banque, galerie d’architecture ou showroom.',
     highlights: [
       'Linéaire de vitrine exceptionnel',
       'Parking visiteurs réservé',
-      'Accès PMR complet & monte-charge'
+      'Accès PMR complet & monte-charge',
     ],
-    yearBuilt: 2022
+    yearBuilt: 2022,
   },
   {
     id: 'prop-06',
@@ -248,26 +260,28 @@ export const PROPERTIES_DATA: Property[] = [
       floor: 2,
       dpe: 'C',
     },
-    mainImage: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=80',
+    mainImage: `${BASE}/haussmann-courbet.webp`,
+    mobileImage: `${BASE}/haussmann-courbet-mobile.webp`,
     gallery: [
-      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80'
+      `${BASE}/haussmann-courbet.webp`,
+      `${BASE}/interior-living.webp`,
     ],
-    description: 'Le charme haussmannien revisité en plein cœur d\'Oran. Cet appartement d\'exception conserve tout le caractère d\'origine : belle hauteur sous plafond (3m60), parquet massif d\'époque entièrement restauré, cheminées en marbre et balcon filant.',
+    description:
+      'Le charme haussmannien revisité en plein cœur d\'Oran. Cet appartement conserve tout son caractère d\'origine : belle hauteur sous plafond (3m60), parquet en point de Hongrie restauré, cheminée en marbre sombre et balcons sur la rade.',
     highlights: [
-      'Cachet de l\'ancien d\'exception',
+      'Cachet patrimonial restauré',
       'Rénovation intégrale par architecte d\'intérieur en 2023',
-      'À deux pas du Front de mer'
+      'À deux pas du Front de mer',
     ],
-    yearBuilt: 1955
-  }
+    yearBuilt: 1955,
+  },
 ];
 
 export const AGENCY_STATS = [
   { label: "Années d'Excellence", value: 20, suffix: "+", icon: "Award" },
   { label: "Biens Vendus & Loués", value: 1250, suffix: "+", icon: "Building2" },
   { label: "Taux de Satisfaction Clients", value: 98, suffix: "%", icon: "TrendingUp" },
-  { label: "Wilayas d'Intervention", value: 15, suffix: "", icon: "MapPin" }
+  { label: "Wilayas d'Intervention", value: 15, suffix: "", icon: "MapPin" },
 ];
 
 export const MARKET_EVOLUTION_DATA = [
@@ -282,32 +296,35 @@ export const MARKET_EVOLUTION_DATA = [
   { month: 'Sept', ventes: 62, prixMoyen: 29.2 },
   { month: 'Oct', ventes: 58, prixMoyen: 29.6 },
   { month: 'Nov', ventes: 64, prixMoyen: 30.1 },
-  { month: 'Déc', ventes: 79, prixMoyen: 31.0 }
+  { month: 'Déc', ventes: 79, prixMoyen: 31.0 },
 ];
 
 export const CLIENT_REVIEWS = [
   {
     id: 1,
     name: "Dr. Karim BENALI",
+    initials: "KB",
     role: "Propriétaire d'une Villa à Canastel",
-    comment: "El Bahia Prestige a su valoriser ma propriété avec une discrétion et un grand professionnalisme. Vente conclue en moins de 45 jours au prix estimé.",
+    comment:
+      "El Bahia Prestige a su valoriser ma propriété avec discrétion et méthode. Dossier complet et vente conclue au prix estimé en 45 jours.",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
   },
   {
     id: 2,
     name: "Sarah & Yassine KHALDI",
+    initials: "SK",
     role: "Acquéreurs d'un Penthouse à Akid Lotfi",
-    comment: "Une expérience fluide du premier rendez-vous jusqu'à la signature chez le notaire. L'accompagnement personnalisé et les conseils d'expert font toute la différence.",
+    comment:
+      "Un accompagnement rigoureux du premier repérage jusqu'à la signature chez le notaire. La modélisation des espaces nous a permis de décider à distance.",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
   },
   {
     id: 3,
     name: "M. Reda TOUMI",
+    initials: "RT",
     role: "Investisseur Immobilier",
-    comment: "Les données du marché fournies par leur équipe m'ont permis de réaliser deux investissements locatifs très rentables sur Oran. Une réactivité exemplaire.",
+    comment:
+      "Les repères chiffrés du marché oranais fournis par leur équipe m'ont permis d'arbitrer deux investissements locatifs pertinents sur Akid et Millénium.",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
-  }
+  },
 ];

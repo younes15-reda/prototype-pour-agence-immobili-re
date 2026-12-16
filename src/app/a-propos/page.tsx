@@ -1,232 +1,274 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { CountUpStat } from '@/components/ui/CountUpStat';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
-import { Award, ShieldCheck, TrendingUp, Users, CheckCircle, Sparkles, Building2, MapPin } from 'lucide-react';
+import { ShieldCheck, TrendingUp, CheckCircle, Building2, RotateCw } from 'lucide-react';
 
 const TIMELINE_EVENTS = [
   {
     year: '2004',
-    title: 'Fondation de l\'Agence à Oran',
-    description: 'Ouverture du premier bureau boulevard de la Soummam, spécialisé dans l\'estimation de biens de caractère au centre-ville d\'Oran.'
+    title: "Fondation de l'Agence à Oran",
+    description:
+      "Ouverture du premier bureau boulevard de la Soummam, spécialisé dans l'estimation de biens de caractère au centre-ville d'Oran.",
   },
   {
     year: '2012',
     title: 'Expansion vers Canastel & Akid Lotfi',
-    description: 'Pionnier dans la commercialisation des résidences de très haut standing et des villas contemporaines sur les hauts de Canastel.'
+    description:
+      'Pionnier dans la commercialisation des résidences de très haut standing et des villas contemporaines sur les hauts de Canastel.',
   },
   {
     year: '2019',
     title: 'Lancement du Pôle Data & Investissements',
-    description: 'Intégration d\'outils d\'analyse de données immobilières pour offrir des conseils d\'investissement chiffrés et des études de rentabilité.'
+    description:
+      "Intégration d'outils d'analyse de données immobilières pour offrir des conseils d'investissement chiffrés et des études de rentabilité.",
   },
   {
     year: '2024',
-    title: 'Leader de l\'Immobilier de Prestige',
-    description: 'Plus de 1250 transactions réalisées et 15 wilayas couvertes avec une équipe de 18 experts certifiés.'
-  }
+    title: 'Modélisation 3D & Visite Immersive',
+    description:
+      'Plus de 1250 transactions réalisées, 15 wilayas couvertes et déploiement de visites architecturales interactives.',
+  },
 ];
 
 const TEAM_MEMBERS = [
   {
     name: 'M. Sofiane BENALIA',
+    initials: 'SB',
     role: 'Fondateur & Directeur Général',
-    experience: '20+ ans d\'expérience',
-    bio: 'Ancien expert foncier, spécialiste des propriétés d\'exception et du droit immobilier sur la région d\'Oran.',
-    image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80'
+    experience: "20+ ans d'expérience",
+    bio: "Ancien expert foncier, spécialiste des propriétés d'exception et du droit immobilier sur la région d'Oran.",
+    image: '/prototype-pour-agence-immobili-re/images/hero-villa.webp',
   },
   {
     name: 'Mme Amel KHALDI',
+    initials: 'AK',
     role: 'Directrice Pôle Résidentiel Canastel',
-    experience: '12 ans d\'expérience',
-    bio: 'Experte dans l\'accompagnement sur-mesure des acquéreurs VIP et des diplomates.',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80'
+    experience: "12 ans d'expérience",
+    bio: "Experte dans l'accompagnement sur-mesure des acquéreurs VIP et des investisseurs internationaux.",
+    image: '/prototype-pour-agence-immobili-re/images/interior-living.webp',
   },
   {
     name: 'M. Tariq MESSAOUDI',
+    initials: 'TM',
     role: 'Responsable Investissements & Commercial',
-    experience: '10 ans d\'expérience',
+    experience: "10 ans d'expérience",
     bio: 'Spécialiste du marché tertiaire, des locaux commerciaux et des immeubles de rapport sur Millénium.',
-    image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80'
-  }
+    image: '/prototype-pour-agence-immobili-re/images/commercial-millenium.webp',
+  },
 ];
 
 export default function AboutPage() {
+  const [flippedIndex, setFlippedIndex] = useState<number | null>(null);
+
   return (
-    <div className="space-y-24 pb-20">
-      
+    <div className="space-y-20 sm:space-y-24 pb-20">
       {/* HERO SECTION */}
-      <section className="relative py-20 overflow-hidden bg-slate-900 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6 text-center">
-          <span
-            className="animate-fade-in-down inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-widest border border-gold-500/30"
-          >
-            <Sparkles className="w-3.5 h-3.5" /> Notre Histoire &amp; Expertise
+      <section className="relative py-16 sm:py-20 bg-dark-950 text-cream-100 border-b border-cream-100/12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-center">
+          <span className="inline-block px-4 py-1.5 rounded-lg bg-gold-500/15 text-gold-400 text-xs font-bold uppercase tracking-[0.2em] border border-gold-400/30">
+            Notre Histoire &amp; Expertise
           </span>
 
-
-          <h1 className="font-serif text-4xl sm:text-6xl font-bold tracking-tight max-w-4xl mx-auto">
-            Vingt ans d'Excellence Immobilière au Cœur d'Oran
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-4xl mx-auto text-white leading-[1.08]">
+            Vingt ans d&apos;Excellence Immobilière au Cœur d&apos;Oran
           </h1>
 
-          <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
-            Fondée sur des valeurs de discrétion, de rigueur et d'innovation technologique, El Bahia Prestige réinvente l'expérience immobilière de luxe.
+          <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            Fondée sur des valeurs de discrétion, de rigueur juridique et d&apos;architecture
+            contemporaine, El Bahia Prestige accompagne les projets patrimoniaux d&apos;Oran.
           </p>
         </div>
       </section>
 
-      {/* SECTION STATS EXPERTISE */}
+      {/* SECTION STATS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <CountUpStat label="Années d'Excellence" value={20} suffix="+" iconName="Award" />
           <CountUpStat label="Transactions Réussies" value={1250} suffix="+" iconName="Building2" />
-          <CountUpStat label="Taux de Confidentialité" value={100} suffix="%" iconName="ShieldCheck" />
-          <CountUpStat label="Experts Conseillers" value={18} suffix=" Professionnels" iconName="Users" />
+          <CountUpStat label="Confidentialité" value={100} suffix="%" iconName="ShieldCheck" />
+          <CountUpStat label="Experts Conseillers" value={18} suffix=" Conseillers" iconName="Users" />
         </div>
       </section>
 
-      {/* TIMELINE ANIMÉE (NOTRE HISTOIRE) */}
+      {/* TIMELINE */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center space-y-3">
-          <span className="text-xs uppercase tracking-widest font-bold text-gold-500">Parcours & Jalons</span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-            Deux Décennies d'Innovation
+          <span className="text-xs uppercase tracking-[0.2em] font-bold text-gold-500 dark:text-gold-400">
+            Parcours &amp; Jalons
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-dark-900 dark:text-cream-100">
+            Deux Décennies de Savoir-Faire
           </h2>
         </div>
 
-        <div className="relative border-l-2 border-gold-500/40 ml-4 sm:ml-32 space-y-12 pl-6 sm:pl-10">
+        <div className="relative border-l-2 border-gold-500/40 ml-3 sm:ml-28 space-y-10 pl-6 sm:pl-10">
           {TIMELINE_EVENTS.map((event, idx) => (
-            <RevealOnScroll key={idx} delay={idx * 0.15}>
+            <RevealOnScroll key={idx} delay={idx * 0.1}>
               <div className="relative group">
-                
-                {/* Year Badge */}
-                <div className="absolute -left-[31px] sm:-left-[155px] top-0 sm:top-1 w-12 sm:w-28 text-right font-serif font-bold text-lg sm:text-xl text-gold-500">
+                <div className="sm:absolute sm:-left-[145px] sm:top-1 sm:w-24 sm:text-right font-serif font-bold text-lg sm:text-xl text-gold-500 dark:text-gold-400 mb-1 sm:mb-0">
                   {event.year}
                 </div>
 
-                {/* Pin Point */}
-                <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-gold-500 border-4 border-white dark:border-dark-900 group-hover:scale-125 transition-transform" />
+                <div className="hidden sm:block absolute -left-[49px] top-2 w-4 h-4 rounded-full bg-gold-500 border-4 border-cream-100 dark:border-dark-900" />
 
-                {/* Content Box */}
-                <div className="p-6 rounded-2xl bg-white dark:bg-dark-800 border border-slate-200/80 dark:border-slate-700/60 shadow-luxury dark:shadow-luxury-dark space-y-2">
-                  <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">{event.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{event.description}</p>
+                <div className="p-6 rounded-2xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/12 shadow-luxury dark:shadow-luxury-dark space-y-2">
+                  <h3 className="font-serif text-xl font-bold text-dark-900 dark:text-cream-100">
+                    {event.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {event.description}
+                  </p>
                 </div>
-
               </div>
             </RevealOnScroll>
           ))}
         </div>
       </section>
 
-      {/* SECTION ÉQUIPE AVEC EFFET FLIP 3D */}
+      {/* TEAM SECTION (Tap-accessible on mobile + hover on desktop) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center space-y-3">
-          <span className="text-xs uppercase tracking-widest font-bold text-gold-500">Gouvernance & Leadership</span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+          <span className="text-xs uppercase tracking-[0.2em] font-bold text-gold-500 dark:text-gold-400">
+            Gouvernance &amp; Leadership
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-dark-900 dark:text-cream-100">
             Nos Experts Immobiliers à Oran
           </h2>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
-            Survolez chaque carte pour découvrir les parcours et spécialités de nos conseillers seniors.
+          <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
+            Touchez ou survolez chaque fiche pour découvrir les spécialités de nos conseillers.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {TEAM_MEMBERS.map((member, idx) => (
-            <RevealOnScroll key={idx} delay={idx * 0.2}>
-              <div className="group h-96 [perspective:1000px]">
-                <div className="relative h-full w-full rounded-3xl transition-all duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] shadow-luxury">
-                  
-                  {/* Front Side */}
-                  <div className="absolute inset-0 h-full w-full rounded-3xl overflow-hidden [backface-visibility:hidden] bg-slate-900">
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-90" />
-                    <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
-                      <span className="text-[10px] uppercase font-bold tracking-widest text-gold-400 block">{member.experience}</span>
-                      <h3 className="font-serif text-xl font-bold">{member.name}</h3>
-                      <p className="text-xs text-slate-300 font-medium">{member.role}</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          {TEAM_MEMBERS.map((member, idx) => {
+            const isFlipped = flippedIndex === idx;
+            return (
+              <RevealOnScroll key={idx} delay={idx * 0.12}>
+                <button
+                  type="button"
+                  onClick={() => setFlippedIndex(isFlipped ? null : idx)}
+                  aria-pressed={isFlipped}
+                  className="w-full text-left group h-96 [perspective:1000px] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 rounded-3xl"
+                >
+                  <div
+                    className={`relative h-full w-full rounded-3xl transition-transform duration-700 [transform-style:preserve-3d] shadow-luxury ${
+                      isFlipped ? '[transform:rotateY(180deg)]' : 'md:group-hover:[transform:rotateY(180deg)]'
+                    }`}
+                  >
+                    {/* Front Side */}
+                    <div className="absolute inset-0 h-full w-full rounded-3xl overflow-hidden [backface-visibility:hidden] bg-dark-900 border border-cream-100/15">
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        className="object-cover opacity-50"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/50 to-transparent" />
+                      <div className="absolute top-6 left-6 w-14 h-14 rounded-2xl bg-gold-500 text-white font-serif font-bold text-xl flex items-center justify-center">
+                        {member.initials}
+                      </div>
+                      <div className="absolute bottom-6 left-6 right-6 text-white space-y-1.5">
+                        <span className="text-[11px] uppercase font-bold tracking-widest text-gold-400 block">
+                          {member.experience}
+                        </span>
+                        <h3 className="font-serif text-xl font-bold">{member.name}</h3>
+                        <p className="text-xs text-slate-200 font-medium">{member.role}</p>
+                        <span className="inline-flex items-center gap-1.5 text-[11px] text-gold-400 pt-2">
+                          <RotateCw className="w-3.5 h-3.5" /> Touchez pour voir le profil
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Back Side */}
+                    <div className="absolute inset-0 h-full w-full rounded-3xl p-8 bg-dark-900 text-white [transform:rotateY(180deg)] [backface-visibility:hidden] flex flex-col justify-between border border-gold-400/40">
+                      <div className="space-y-4">
+                        <span className="text-xs uppercase font-bold tracking-widest text-gold-400 block">
+                          {member.role}
+                        </span>
+                        <h3 className="font-serif text-xl font-bold">{member.name}</h3>
+                        <p className="text-sm text-slate-200 leading-relaxed italic">
+                          &ldquo;{member.bio}&rdquo;
+                        </p>
+                      </div>
+
+                      <div className="pt-4 border-t border-dark-700 flex items-center justify-between">
+                        <span className="text-[11px] uppercase font-bold text-gold-400 flex items-center gap-1.5">
+                          <CheckCircle className="w-3.5 h-3.5" /> Spécialiste Oran
+                        </span>
+                        <span className="text-[11px] text-slate-300">Fermer</span>
+                      </div>
                     </div>
                   </div>
-
-                  {/* Back Side (Revealed on Hover) */}
-                  <div className="absolute inset-0 h-full w-full rounded-3xl p-8 bg-slate-900 text-white [transform:rotateY(180deg)] [backface-visibility:hidden] flex flex-col justify-between border border-gold-500/40">
-                    <div className="space-y-4">
-                      <span className="text-xs uppercase font-bold tracking-widest text-gold-400">{member.role}</span>
-                      <h3 className="font-serif text-xl font-bold">{member.name}</h3>
-                      <p className="text-xs text-slate-300 leading-relaxed italic">"{member.bio}"</p>
-                    </div>
-
-                    <div className="pt-4 border-t border-slate-800">
-                      <span className="text-[10px] uppercase font-bold text-gold-400 flex items-center gap-1">
-                        <CheckCircle className="w-3.5 h-3.5" /> Spécialiste Oran Hauteurs
-                      </span>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-            </RevealOnScroll>
-          ))}
+                </button>
+              </RevealOnScroll>
+            );
+          })}
         </div>
       </section>
 
-      {/* SECTION POURQUOI NOUS CHOISIR */}
-      <section className="bg-slate-100 dark:bg-dark-800/60 py-20">
+      {/* ENGAGEMENTS */}
+      <section className="bg-cream-200 dark:bg-dark-800/60 py-16 sm:py-20 border-y border-dark-900/10 dark:border-cream-100/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center space-y-3">
-            <span className="text-xs uppercase tracking-widest font-bold text-gold-500">Nos Engagements</span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-              Pourquoi nous faire confiance ?
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-gold-500 dark:text-gold-400">
+              Nos Engagements
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-dark-900 dark:text-cream-100">
+              Méthode &amp; Garanties
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <RevealOnScroll delay={0.1}>
-              <div className="p-8 rounded-3xl bg-white dark:bg-dark-900 border border-slate-200 dark:border-slate-800 shadow-luxury space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-gold-500/10 text-gold-500 flex items-center justify-center animate-float">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <RevealOnScroll delay={0.05}>
+              <div className="p-8 rounded-3xl bg-white dark:bg-dark-900 border border-dark-900/10 dark:border-cream-100/12 shadow-luxury space-y-4 h-full">
+                <div className="w-12 h-12 rounded-2xl bg-gold-500/12 text-gold-500 dark:text-gold-400 flex items-center justify-center">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">Confidentialité Absolue</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Toutes les transactions VIP font l'objet d'accords de confidentialité stricts. Gestion sur-mesure d'acquéreurs d'élite.
+                <h3 className="font-serif text-xl font-bold text-dark-900 dark:text-cream-100">
+                  Confidentialité Absolue
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Toutes les transactions privées font l&apos;objet d&apos;un suivi discret et de
+                  visites qualifiées sur rendez-vous.
                 </p>
               </div>
             </RevealOnScroll>
 
-            <RevealOnScroll delay={0.2}>
-              <div className="p-8 rounded-3xl bg-white dark:bg-dark-900 border border-slate-200 dark:border-slate-800 shadow-luxury space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-gold-500/10 text-gold-500 flex items-center justify-center animate-float">
+            <RevealOnScroll delay={0.12}>
+              <div className="p-8 rounded-3xl bg-white dark:bg-dark-900 border border-dark-900/10 dark:border-cream-100/12 shadow-luxury space-y-4 h-full">
+                <div className="w-12 h-12 rounded-2xl bg-gold-500/12 text-gold-500 dark:text-gold-400 flex items-center justify-center">
                   <TrendingUp className="w-6 h-6" />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">Accompagnement Notarié & Légal</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Vérification scrupuleuse des livrets fonciers, des actes de propriété et assistance juridique jusqu'à l'acte authentique.
+                <h3 className="font-serif text-xl font-bold text-dark-900 dark:text-cream-100">
+                  Vérification Notariée &amp; Légale
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Vérification rigoureuse des livrets fonciers, actes de propriété et accompagnement
+                  jusqu&apos;à l&apos;acte authentique.
                 </p>
               </div>
             </RevealOnScroll>
 
-            <RevealOnScroll delay={0.3}>
-              <div className="p-8 rounded-3xl bg-white dark:bg-dark-900 border border-slate-200 dark:border-slate-800 shadow-luxury space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-gold-500/10 text-gold-500 flex items-center justify-center animate-float">
+            <RevealOnScroll delay={0.18}>
+              <div className="p-8 rounded-3xl bg-white dark:bg-dark-900 border border-dark-900/10 dark:border-cream-100/12 shadow-luxury space-y-4 h-full">
+                <div className="w-12 h-12 rounded-2xl bg-gold-500/12 text-gold-500 dark:text-gold-400 flex items-center justify-center">
                   <Building2 className="w-6 h-6" />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">Catalogue 100% Exclusif</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Accès privilégié aux plus belles propriétés de Canastel, Akid Lotfi et des Dunes avant leur publication sur le marché public.
+                <h3 className="font-serif text-xl font-bold text-dark-900 dark:text-cream-100">
+                  Catalogue Sélectionné
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Accès ciblé aux propriétés de Canastel, Akid Lotfi et des Dunes avec modélisation
+                  architecturale 3D.
                 </p>
               </div>
             </RevealOnScroll>
           </div>
         </div>
       </section>
-
     </div>
   );
 }

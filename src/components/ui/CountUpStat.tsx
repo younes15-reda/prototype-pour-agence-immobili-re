@@ -42,7 +42,7 @@ export const CountUpStat: React.FC<CountUpStatProps> = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: '-40px' }
+      { threshold: 0.1 }
     );
 
     if (ref.current) {
@@ -55,35 +55,31 @@ export const CountUpStat: React.FC<CountUpStatProps> = ({
   return (
     <div
       ref={ref}
-      className="p-6 sm:p-8 rounded-2xl bg-white/70 dark:bg-dark-800/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/50 shadow-luxury dark:shadow-luxury-dark transition-all duration-300 group hover:-translate-y-1.5"
+      className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/12 shadow-luxury dark:shadow-luxury-dark transition-transform duration-300 md:hover:-translate-y-1"
     >
       <div className="flex items-center justify-between mb-4">
-        <div className="w-12 h-12 rounded-xl bg-gold-500/10 dark:bg-gold-500/20 text-gold-600 dark:text-gold-400 flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
-          <IconComponent className="w-6 h-6" />
+        <div className="w-11 h-11 rounded-xl bg-gold-500/12 dark:bg-gold-400/15 text-gold-500 dark:text-gold-400 flex items-center justify-center">
+          <IconComponent className="w-5 h-5" />
         </div>
-        <span className="text-[10px] uppercase font-bold tracking-wider text-gold-600 dark:text-gold-400 bg-gold-100 dark:bg-gold-900/40 px-2.5 py-1 rounded-full">
-          Certifié
+        <span className="text-[11px] uppercase font-bold tracking-wider text-gold-500 dark:text-gold-400">
+          Indicateur
         </span>
       </div>
 
-      <div className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight mb-2 flex items-baseline gap-1">
+      <div className="font-serif text-3xl sm:text-4xl font-bold text-dark-900 dark:text-cream-100 tracking-tight mb-2 flex items-baseline gap-1 tabular-nums">
         {prefix}
         {isInView ? (
-          <CountUp start={0} end={value} duration={2.5} separator=" " useEasing />
+          <CountUp start={0} end={value} duration={1.8} separator=" " useEasing />
         ) : (
-          <span>0</span>
+          <span>{value}</span>
         )}
-        <span className="text-gold-500">{suffix}</span>
+        <span className="text-gold-500 dark:text-gold-400">{suffix}</span>
       </div>
 
-      <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-        {label}
-      </p>
-      
+      <p className="text-sm font-semibold text-dark-900 dark:text-cream-100">{label}</p>
+
       {description && (
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          {description}
-        </p>
+        <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{description}</p>
       )}
     </div>
   );

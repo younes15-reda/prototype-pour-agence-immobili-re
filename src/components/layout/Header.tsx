@@ -7,154 +7,168 @@ import { Building2, Sun, Moon, Menu, X, PhoneCall, ChevronRight } from 'lucide-r
 
 export const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
+    setDarkMode(document.documentElement.classList.contains('dark'));
+
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 24);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    if (!darkMode) {
+    const nextDark = !darkMode;
+    setDarkMode(nextDark);
+    if (nextDark) {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('elbahia_theme', nextDark ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors
     }
   };
 
   const navLinks = [
     { name: 'Accueil', href: '/' },
-    { name: 'Biens d\'Exception', href: '/biens' },
-    { name: 'Notre Expertise', href: '/a-propos' },
+    { name: 'Catalogue', href: '/biens' },
+    { name: 'Expertise', href: '/a-propos' },
     { name: 'Contact', href: '/contact' },
-    { name: 'Espace Admin', href: '/admin' },
+    { name: 'Admin', href: '/admin' },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 pt-safe transition-colors duration-300 ${
         scrolled
-          ? 'py-3 bg-white/80 dark:bg-dark-900/85 backdrop-blur-md shadow-luxury dark:shadow-luxury-dark border-b border-slate-200/50 dark:border-slate-800/50'
-          : 'py-5 bg-transparent'
+          ? 'py-2.5 bg-cream-100/95 dark:bg-dark-900/95 border-b border-dark-900/10 dark:border-cream-100/12 shadow-luxury dark:shadow-luxury-dark'
+          : 'py-3.5 bg-cream-100/90 dark:bg-dark-900/90 border-b border-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          
+        <div className="flex items-center justify-between gap-3">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-gold-700 flex items-center justify-center shadow-gold group-hover:scale-105 transition-transform duration-300">
+          <Link href="/" className="flex items-center gap-3 group min-h-[44px]">
+            <div className="w-10 h-10 rounded-xl bg-gold-500 flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shrink-0">
               <Building2 className="w-5 h-5 text-white" />
             </div>
-            <div>
-              <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1">
-                El Bahia <span className="text-gold-500 font-sans font-light text-lg sm:text-xl uppercase tracking-widest">Prestige</span>
+            <div className="leading-tight">
+              <span className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-dark-900 dark:text-cream-100 flex items-center gap-1.5">
+                El Bahia{' '}
+                <span className="text-gold-500 dark:text-gold-400 font-sans font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">
+                  Prestige
+                </span>
               </span>
-              <span className="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 block -mt-1 font-medium">
-                Immobilier de Luxe • Oran
+              <span className="text-[11px] uppercase tracking-widest text-slate-600 dark:text-slate-300 block font-medium whitespace-nowrap">
+                Immobilier • Oran
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-sm font-medium transition-colors relative py-1 ${
+                  className={`min-h-[44px] inline-flex items-center text-sm font-medium transition-colors relative py-1 ${
                     isActive
-                      ? 'text-gold-500 font-semibold'
-                      : 'text-slate-700 dark:text-slate-200 hover:text-gold-500 dark:hover:text-gold-400'
+                      ? 'text-gold-500 dark:text-gold-400 font-semibold'
+                      : 'text-dark-900 dark:text-cream-100 hover:text-gold-500 dark:hover:text-gold-400'
                   }`}
                 >
                   {link.name}
                   {isActive && (
-                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold-500 rounded-full" />
+                    <span className="absolute bottom-1 left-0 right-0 h-0.5 bg-gold-500 dark:bg-gold-400" />
                   )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right Actions (Theme Toggle & CTA) */}
-          <div className="hidden md:flex items-center gap-4">
+          {/* Desktop Actions */}
+          <div className="hidden lg:flex items-center gap-3">
             <button
+              type="button"
               onClick={toggleDarkMode}
-              className="p-2.5 rounded-full bg-slate-100 dark:bg-dark-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-dark-700 transition-colors"
-              aria-label="Changer le thème"
+              className="min-w-[44px] min-h-[44px] rounded-xl bg-cream-200 dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 text-dark-900 dark:text-cream-100 hover:border-gold-500 flex items-center justify-center transition-colors"
+              aria-label={darkMode ? 'Activer le mode jour' : 'Activer le mode nuit'}
             >
-              {darkMode ? <Sun className="w-4 h-4 text-gold-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+              {darkMode ? <Sun className="w-4 h-4 text-gold-400" /> : <Moon className="w-4 h-4 text-dark-900" />}
             </button>
 
             <Link
               href="/contact"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-medium text-sm shadow-gold flex items-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-semibold text-sm flex items-center gap-2 transition-colors"
             >
               <PhoneCall className="w-4 h-4" />
-              <span>Estimation Gratuite</span>
+              <span>Estimation Privée</span>
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-3">
+          {/* Mobile Actions */}
+          <div className="flex lg:hidden items-center gap-2">
             <button
+              type="button"
               onClick={toggleDarkMode}
-              className="p-2 rounded-lg bg-slate-100 dark:bg-dark-800 text-slate-700 dark:text-slate-200"
-              aria-label="Changer le thème"
+              className="min-w-[44px] min-h-[44px] rounded-xl bg-cream-200 dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 text-dark-900 dark:text-gold-400 flex items-center justify-center"
+              aria-label={darkMode ? 'Activer le mode jour' : 'Activer le mode nuit'}
             >
-              {darkMode ? <Sun className="w-4 h-4 text-gold-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-slate-100 dark:bg-dark-800 text-slate-800 dark:text-slate-100"
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+              className="min-w-[44px] min-h-[44px] rounded-xl bg-cream-200 dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 text-dark-900 dark:text-cream-100 flex items-center justify-center"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Drawer — CSS transitions instead of framer-motion */}
+      {/* Mobile Navigation Drawer */}
       <div
-        className={`md:hidden bg-white dark:bg-dark-900 border-b border-slate-200 dark:border-slate-800 px-6 overflow-hidden transition-all duration-300 ease-in-out ${
-          mobileMenuOpen ? 'max-h-96 py-6 opacity-100' : 'max-h-0 py-0 opacity-0'
+        className={`lg:hidden bg-cream-100 dark:bg-dark-900 border-b border-dark-900/12 dark:border-cream-100/15 px-5 overflow-hidden transition-all duration-300 ease-out ${
+          mobileMenuOpen ? 'max-h-[440px] py-5 opacity-100' : 'max-h-0 py-0 opacity-0 pointer-events-none'
         }`}
       >
-        <nav className="flex flex-col gap-4">
+        <nav aria-label="Menu mobile" className="flex flex-col gap-1">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className={`text-base font-medium flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800 ${
-                pathname === link.href ? 'text-gold-500 font-semibold' : 'text-slate-700 dark:text-slate-200'
+              className={`min-h-[46px] text-base font-medium flex items-center justify-between py-2.5 border-b border-dark-900/10 dark:border-cream-100/10 ${
+                pathname === link.href
+                  ? 'text-gold-500 dark:text-gold-400 font-semibold'
+                  : 'text-dark-900 dark:text-cream-100'
               }`}
             >
               <span>{link.name}</span>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
+              <ChevronRight className="w-4 h-4 text-gold-500 dark:text-gold-400" />
             </Link>
           ))}
           <Link
             href="/contact"
             onClick={() => setMobileMenuOpen(false)}
-            className="mt-4 w-full text-center py-3 rounded-xl bg-gold-500 text-white font-medium text-sm flex items-center justify-center gap-2 shadow-gold"
+            className="mt-4 min-h-[48px] w-full text-center py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-semibold text-sm flex items-center justify-center gap-2"
           >
             <PhoneCall className="w-4 h-4" />
-            <span>Estimation Gratuite</span>
+            <span>Estimation Privée</span>
           </Link>
         </nav>
       </div>
