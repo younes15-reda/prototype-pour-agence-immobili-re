@@ -12,8 +12,12 @@ interface PropertyCardProps {
 export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
   return (
     <article className="group rounded-2xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/12 overflow-hidden hover:border-terracotta-500 dark:hover:border-terracotta-400 transition-colors flex flex-col h-full">
-      {/* Image Container */}
-      <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-dark-900">
+      {/* Clean Unobstructed Image Container */}
+      <Link
+        href={`/biens/${property.id}`}
+        aria-label={`Consulter ${property.title} — ${property.location.neighborhood}, ${property.location.city}`}
+        className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-dark-900 block"
+      >
         <picture className="block w-full h-full">
           {property.mobileImage && (
             <source media="(max-width: 767px)" srcSet={property.mobileImage} type="image/webp" />
@@ -23,45 +27,31 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
             alt={`${property.title} — ${property.location.neighborhood}, ${property.location.city}`}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover md:group-hover:scale-103 transition-transform duration-500 ease-out"
+            sizes="(max-width: 767px) 95vw, (max-width: 1024px) 46vw, 380px"
+            className="w-full h-full object-cover object-center md:group-hover:scale-103 transition-transform duration-500 ease-out"
           />
         </picture>
-
-        {/* Clean Top Labels */}
-        <div className="absolute top-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between gap-2">
-          <span className="px-2.5 py-1 rounded-md text-xs font-semibold uppercase tracking-wider bg-dark-900/90 text-terracotta-400 border border-cream-100/15">
-            {property.status}
-          </span>
-          <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-cream-100 dark:bg-dark-900 text-dark-900 dark:text-cream-100 border border-dark-900/12 dark:border-cream-100/15">
-            {property.type}
-          </span>
-        </div>
-
-        {/* Clean Bottom Price Strip */}
-        <div className="absolute inset-x-0 bottom-0 z-10 bg-dark-950/90 border-t border-cream-100/12 px-4 py-3 flex items-center justify-between gap-2">
-          <div>
-            <p className="text-[11px] uppercase tracking-wider text-slate-300 font-medium">
-              Prix Indicatif
-            </p>
-            <p className="font-display text-lg sm:text-xl font-bold text-white tracking-tight">
-              {property.priceFormatted}
-            </p>
-          </div>
-
-          <Link
-            href={`/biens/${property.id}`}
-            className="min-w-[44px] min-h-[44px] rounded-lg bg-terracotta-500 hover:bg-terracotta-600 text-white flex items-center justify-center transition-colors"
-            aria-label={`Consulter ${property.title}`}
-          >
-            <ArrowUpRight className="w-5 h-5" />
-          </Link>
-        </div>
-      </div>
+      </Link>
 
       {/* Card Content */}
       <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 space-y-4">
         <div>
-          <div className="flex items-center gap-1.5 text-xs text-terracotta-500 dark:text-terracotta-400 font-semibold mb-1.5 uppercase tracking-wide">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2.5 py-1 rounded-md text-xs font-semibold uppercase tracking-wider bg-terracotta-500 text-white">
+                {property.status}
+              </span>
+              <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-cream-100 dark:bg-dark-900 text-dark-900 dark:text-cream-100 border border-dark-900/12 dark:border-cream-100/15">
+                {property.type}
+              </span>
+            </div>
+
+            <span className="font-display text-base sm:text-lg font-bold text-terracotta-600 dark:text-terracotta-400 tracking-tight">
+              {property.priceFormatted}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 text-xs text-terracotta-600 dark:text-terracotta-400 font-semibold mb-1.5 uppercase tracking-wide">
             <MapPin className="w-3.5 h-3.5 shrink-0" />
             <span>
               {property.location.neighborhood}, {property.location.city}

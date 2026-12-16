@@ -29,6 +29,7 @@ export const ApartmentExperienceSection: React.FC = () => {
   const stageViewportRef = useRef<HTMLDivElement>(null);
   const trackWrapperRef = useRef<HTMLDivElement>(null);
   const thumbButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const hasMountedRoomRef = useRef(false);
   const panPxRef = useRef(0);
   const maxPanPxRef = useRef(120);
   const velocityRef = useRef(0);
@@ -92,8 +93,16 @@ export const ApartmentExperienceSection: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (!hasMountedRoomRef.current) {
+      hasMountedRoomRef.current = true;
+      return;
+    }
     const thumb = thumbButtonRefs.current[activeRoomId];
-    thumb?.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    const strip = thumb?.parentElement;
+    if (thumb && strip) {
+      const targetLeft = thumb.offsetLeft - (strip.clientWidth - thumb.clientWidth) / 2;
+      strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
   }, [activeRoomId]);
 
   const stopInertia = useCallback(() => {

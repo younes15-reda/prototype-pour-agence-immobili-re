@@ -57,7 +57,7 @@ function PropertyCatalogueContent() {
       </div>
 
       {/* FILTERS BAR */}
-      <div className="sticky top-20 z-30 p-4 sm:p-6 rounded-2xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 space-y-5">
+      <div className="lg:sticky lg:top-20 z-30 p-4 sm:p-6 rounded-2xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 space-y-5">
         <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300 mr-1 shrink-0 flex items-center gap-1">
             <Filter className="w-3.5 h-3.5 text-terracotta-500 dark:text-terracotta-400" /> Type :

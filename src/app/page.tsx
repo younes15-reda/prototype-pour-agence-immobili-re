@@ -50,7 +50,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-6 relative">
-              <div className="relative h-[240px] sm:h-[360px] lg:h-[460px] w-full rounded-2xl overflow-hidden border border-dark-900/12 dark:border-cream-100/15 bg-dark-900">
+              <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[460px] w-full rounded-2xl overflow-hidden border border-dark-900/12 dark:border-cream-100/15 bg-dark-900">
                 <picture className="block w-full h-full">
                   <source
                     media="(max-width: 767px)"
@@ -65,17 +65,26 @@ export default function HomePage() {
                     fetchPriority="high"
                     loading="eager"
                     decoding="sync"
-                    className="w-full h-full object-cover"
+                    sizes="(max-width: 767px) 95vw, (max-width: 1279px) 50vw, 620px"
+                    className="w-full h-full object-cover object-center"
                   />
                 </picture>
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+                <div className="hidden md:flex absolute bottom-3.5 left-3.5 right-3.5 items-center justify-between gap-2 pointer-events-none">
                   <span className="px-3 py-1.5 rounded-lg bg-dark-950/90 border border-cream-100/15 text-xs font-semibold text-cream-100">
                     Canastel • Côte Oranaise
                   </span>
-                  <span className="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-dark-950/90 border border-cream-100/15 text-xs font-display font-bold text-terracotta-400">
+                  <span className="px-3 py-1.5 rounded-lg bg-dark-950/90 border border-cream-100/15 text-xs font-display font-bold text-terracotta-400">
                     195 – 820 m²
                   </span>
                 </div>
+              </div>
+              <div className="flex md:hidden items-center justify-between gap-2 mt-3 px-1">
+                <span className="text-xs font-semibold text-dark-900 dark:text-cream-100">
+                  Canastel • Côte Oranaise
+                </span>
+                <span className="text-xs font-display font-bold text-terracotta-600 dark:text-terracotta-400">
+                  195 – 820 m²
+                </span>
               </div>
             </div>
           </div>
