@@ -234,18 +234,18 @@ export const HeroResidenceCanvas: React.FC<HeroResidenceCanvasProps> = ({
         aria-label="Illustration architecturale de la résidence El Bahia Prestige"
         className="w-full h-full flex items-center justify-center relative overflow-hidden"
       >
-        <div className="w-[82%] max-w-md aspect-[4/3] rounded-3xl border border-gold-400/30 bg-dark-800/60 backdrop-blur-md p-6 flex flex-col justify-between shadow-champagne">
-          <div className="flex justify-between items-center text-[11px] uppercase tracking-widest text-gold-400 font-semibold">
+        <div className="w-[82%] max-w-md aspect-[4/3] rounded-2xl border border-terracotta-400/35 bg-dark-800 p-6 flex flex-col justify-between">
+          <div className="flex justify-between items-center text-[11px] uppercase tracking-widest text-terracotta-400 font-semibold">
             <span>Canastel • Oran</span>
             <span>Vue Architecturale</span>
           </div>
           <svg viewBox="0 0 320 180" className="w-full h-auto" aria-hidden="true">
-            <polygon points="35,120 160,165 285,120 160,75" fill="#11221F" stroke="#8C5A28" strokeWidth="1.5" />
-            <polygon points="45,82 160,122 275,82 160,42" fill="#19302C" fillOpacity="0.85" stroke="#D9AD77" strokeWidth="1.8" />
-            <line x1="45" y1="82" x2="45" y2="115" stroke="#D9AD77" strokeWidth="1.2" />
-            <line x1="160" y1="122" x2="160" y2="155" stroke="#D9AD77" strokeWidth="1.2" />
-            <line x1="275" y1="82" x2="275" y2="115" stroke="#D9AD77" strokeWidth="1.2" />
-            <polygon points="168,128 242,102 272,113 198,139" fill="#1D7F76" fillOpacity="0.6" stroke="#2DD4BF" strokeWidth="1" />
+            <polygon points="35,120 160,165 285,120 160,75" fill="#11221F" stroke="#9E3520" strokeWidth="1.5" />
+            <polygon points="45,82 160,122 275,82 160,42" fill="#19302C" fillOpacity="0.9" stroke="#E86F52" strokeWidth="1.8" />
+            <line x1="45" y1="82" x2="45" y2="115" stroke="#E86F52" strokeWidth="1.2" />
+            <line x1="160" y1="122" x2="160" y2="155" stroke="#E86F52" strokeWidth="1.2" />
+            <line x1="275" y1="82" x2="275" y2="115" stroke="#E86F52" strokeWidth="1.2" />
+            <polygon points="168,128 242,102 272,113 198,139" fill="#1D7F76" fillOpacity="0.65" stroke="#2DD4BF" strokeWidth="1" />
           </svg>
           <p className="text-xs text-slate-300">Penthouse &amp; Villa Méditerranéenne • 340 m²</p>
         </div>

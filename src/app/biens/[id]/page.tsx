@@ -28,7 +28,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
     title: `${property.title} — ${property.location.neighborhood}`,
     description: `${property.subtitle}. ${property.features.surface} m², ${property.features.bedrooms} chambres à ${property.location.neighborhood}, ${property.location.city}.`,
     openGraph: {
-      title: `${property.title} | El Bahia Prestige`,
+      title: `${property.title} | El Bahia Architecture`,
       description: property.subtitle,
       images: [{ url: property.mainImage }],
     },
@@ -41,9 +41,9 @@ export default function PropertyDetailPage({ params }: PageProps) {
   if (!property) {
     return (
       <div className="max-w-4xl mx-auto py-24 px-4 text-center space-y-6">
-        <h1 className="font-serif text-3xl font-bold">Bien introuvable</h1>
+        <h1 className="font-display text-3xl font-bold">Bien introuvable</h1>
         <p className="text-slate-500">Le bien recherché n&apos;existe pas ou n&apos;est plus disponible au catalogue.</p>
-        <Link href="/biens" className="inline-block px-6 py-3 rounded-xl bg-gold-500 text-white font-medium">
+        <Link href="/biens" className="inline-block px-6 py-3 rounded-xl bg-terracotta-500 text-white font-medium">
           Retour au Catalogue
         </Link>
       </div>

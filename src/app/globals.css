@@ -3,13 +3,11 @@
 @tailwind utilities;
 
 :root {
-  /* ── Primitive Design Tokens (Direction Éditoriale El Bahia) ── */
-  --color-base-cypress: #0F1F1C;       /* Base 1 : Vert Cyprès Minéral */
-  --color-base-chalk: #F7F6F2;         /* Base claire : Craie Calcaire */
-  --color-accent-terracotta: #B8432B;  /* Base 2 : Terracotta d'Oran (5.42:1 AA sur blanc) */
-  --color-accent-clay: #E86F52;        /* Nuance claire sur sombre (5.54:1 AA sur #0F1F1C) */
+  --color-base-cypress: #0F1F1C;
+  --color-base-chalk: #F7F6F2;
+  --color-accent-terracotta: #B8432B;
+  --color-accent-clay: #E86F52;
 
-  /* ── Semantic Tokens (Mode Jour / Craie Calcaire) ── */
   --bg-page: var(--color-base-chalk);
   --bg-surface: #FFFFFF;
   --bg-elevated: #ECEAE3;
@@ -24,7 +22,6 @@
 }
 
 .dark {
-  /* ── Semantic Tokens (Mode Nuit / Vert Cyprès Minéral) ── */
   --bg-page: var(--color-base-cypress);
   --bg-surface: #172C28;
   --bg-elevated: #203B36;
@@ -39,7 +36,7 @@
 }
 
 html {
-  font-family: var(--font-jakarta);
+  font-family: var(--font-sans);
   scroll-behavior: smooth;
   overflow-x: clip;
   scrollbar-width: thin;
@@ -51,21 +48,13 @@ body {
   color: var(--text-primary);
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Optical display serif */
-.font-serif {
-  font-family: var(--font-fraunces);
-  font-optical-sizing: auto;
+.font-display {
+  font-family: var(--font-display);
 }
 
-.font-wonk {
-  font-style: italic;
-  font-variation-settings: 'WONK' 1, 'SOFT' 30;
-}
-
-/* Custom Branded Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -80,26 +69,6 @@ body {
   background: #E86F52;
 }
 
-/* Crisp Editorial Surfaces (no gratuitous glow/blur) */
-.editorial-surface-light {
-  background: #FFFFFF;
-  border: 1px solid rgba(15, 31, 28, 0.12);
-}
-
-.editorial-surface-dark {
-  background: #172C28;
-  border: 1px solid rgba(247, 246, 242, 0.12);
-}
-
-.text-gradient-gold {
-  color: #B8432B;
-}
-
-.dark .text-gradient-gold {
-  color: #E86F52;
-}
-
-/* Safe area helpers */
 .pb-safe {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
@@ -113,98 +82,6 @@ body {
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
-}
-
-/* Desktop-only refined pointer cursor */
-@media (hover: hover) and (pointer: fine) {
-  .luxury-cursor-dot {
-    position: fixed;
-    top: -4px;
-    left: -4px;
-    width: 8px;
-    height: 8px;
-    border-radius: 9999px;
-    background-color: #E86F52;
-    pointer-events: none;
-    z-index: 9999;
-    will-change: transform;
-  }
-  .luxury-cursor-ring {
-    position: fixed;
-    top: -18px;
-    left: -18px;
-    width: 36px;
-    height: 36px;
-    border-radius: 9999px;
-    border: 1.5px solid rgba(232, 111, 82, 0.65);
-    pointer-events: none;
-    z-index: 9998;
-    transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), height 0.22s cubic-bezier(0.16, 1, 0.3, 1), top 0.22s, left 0.22s, border-color 0.22s;
-    will-change: transform;
-  }
-  .luxury-cursor-ring.is-active {
-    top: -24px;
-    left: -24px;
-    width: 48px;
-    height: 48px;
-    border-color: #B8432B;
-    background-color: rgba(184, 67, 43, 0.1);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-fade-in-down {
-  animation: fadeInDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animation-delay-100 { animation-delay: 0.08s; }
-.animation-delay-200 { animation-delay: 0.16s; }
-.animation-delay-300 { animation-delay: 0.24s; }
-.animation-delay-400 { animation-delay: 0.32s; }
-.animation-delay-500 { animation-delay: 0.40s; }
-.animation-delay-600 { animation-delay: 0.48s; }
-
-@keyframes gentleBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
-}
-
-.animate-gentle-bounce {
-  animation: gentleBounce 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

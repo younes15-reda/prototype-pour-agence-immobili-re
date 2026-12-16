@@ -32,86 +32,76 @@ export const MessageDetailDrawer: React.FC<MessageDetailDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/60 backdrop-blur-xs">
-      <div className="w-full max-w-xl bg-white dark:bg-dark-850 h-full shadow-2xl border-l border-slate-200 dark:border-slate-700 flex flex-col justify-between overflow-y-auto animate-fade-in">
-        
-        {/* Top Bar */}
+    <div className="fixed inset-0 z-50 flex justify-end bg-dark-950/75">
+      <div className="w-full max-w-xl bg-white dark:bg-dark-850 h-full border-l border-dark-900/15 dark:border-cream-100/15 flex flex-col justify-between overflow-y-auto">
         <div>
-          <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-dark-900/80">
+          <div className="p-6 border-b border-dark-900/10 dark:border-cream-100/12 flex items-center justify-between bg-cream-100 dark:bg-dark-900">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-gold-500 block mb-1">
-                Détail de la Demande Privée
+              <span className="text-[11px] font-bold uppercase tracking-widest text-terracotta-500 dark:text-terracotta-400 block mb-1">
+                Fiche Message (Démo)
               </span>
-              <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
+              <h3 className="font-display text-xl font-bold text-dark-900 dark:text-white">
                 {message.senderName}
               </h3>
             </div>
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-dark-700 text-slate-500 transition-colors"
+              aria-label="Fermer le message"
+              className="min-w-[44px] min-h-[44px] rounded-xl hover:bg-cream-200 dark:hover:bg-dark-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Details Content */}
           <div className="p-6 space-y-6 text-xs sm:text-sm">
-            
-            {/* Meta badges */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-gold-500/10 text-gold-500 border border-gold-500/20">
+              <span className="px-3 py-1 rounded-md text-xs font-bold bg-terracotta-500/12 text-terracotta-500 dark:text-terracotta-400 border border-terracotta-500/25">
                 {message.type}
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-dark-700 text-slate-700 dark:text-slate-300">
+              <span className="px-3 py-1 rounded-md text-xs font-medium bg-cream-100 dark:bg-dark-800 text-dark-900 dark:text-slate-200">
                 Secteur : {message.neighborhood}
               </span>
-              <span className="text-slate-400 text-xs ml-auto flex items-center gap-1">
+              <span className="text-slate-500 dark:text-slate-400 text-xs ml-auto flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
                 {message.date}
               </span>
             </div>
 
-            {/* Contact info card */}
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-dark-900 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
-              <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200">
-                <Phone className="w-4 h-4 text-gold-500" />
-                <a href={`tel:${message.senderPhone}`} className="hover:underline font-semibold">
-                  {message.senderPhone}
-                </a>
+            <div className="p-4 rounded-xl bg-cream-100 dark:bg-dark-900 border border-dark-900/10 dark:border-cream-100/12 space-y-2">
+              <div className="flex items-center gap-2 text-dark-900 dark:text-slate-200">
+                <Phone className="w-4 h-4 text-terracotta-500 dark:text-terracotta-400" />
+                <span className="font-semibold">{message.senderPhone}</span>
               </div>
-              <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200">
-                <Mail className="w-4 h-4 text-gold-500" />
-                <a href={`mailto:${message.senderEmail}`} className="hover:underline">
-                  {message.senderEmail}
-                </a>
+              <div className="flex items-center gap-2 text-dark-900 dark:text-slate-200">
+                <Mail className="w-4 h-4 text-terracotta-500 dark:text-terracotta-400" />
+                <span>{message.senderEmail}</span>
               </div>
-              <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200">
-                <MapPin className="w-4 h-4 text-gold-500" />
-                <span>Localisation d'intérêt : {message.neighborhood}, Oran</span>
+              <div className="flex items-center gap-2 text-dark-900 dark:text-slate-200">
+                <MapPin className="w-4 h-4 text-terracotta-500 dark:text-terracotta-400" />
+                <span>Localisation ciblée : {message.neighborhood}, Oran</span>
               </div>
             </div>
 
-            {/* Subject & Body */}
             <div className="space-y-2">
-              <h4 className="font-semibold text-slate-900 dark:text-white text-base">
+              <h4 className="font-semibold text-dark-900 dark:text-white text-base">
                 {message.subject}
               </h4>
-              <div className="p-5 rounded-2xl bg-slate-100/70 dark:bg-dark-800 text-slate-800 dark:text-slate-200 leading-relaxed italic border border-slate-200/50 dark:border-slate-700/50">
-                "{message.message}"
+              <div className="p-5 rounded-xl bg-cream-100 dark:bg-dark-800 text-dark-900 dark:text-slate-200 leading-relaxed border border-dark-900/10 dark:border-cream-100/12">
+                {message.message}
               </div>
             </div>
 
-            {/* Simulated Reply Form */}
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
-              <h4 className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-gold-500" />
-                <span>Répondre par Email / WhatsApp (Simulateur)</span>
+            <div className="pt-4 border-t border-dark-900/10 dark:border-cream-100/12 space-y-3">
+              <h4 className="font-semibold text-dark-900 dark:text-white flex items-center gap-2">
+                <MessageSquare className="w-4 h-4 text-terracotta-500 dark:text-terracotta-400" />
+                <span>Réponse Simulée (Sans Envoi)</span>
               </h4>
 
               {replySent ? (
-                <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold flex items-center gap-2">
+                <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Réponse envoyée au client avec succès !</span>
+                  <span>Simulation locale confirmée : réponse non envoyée sur un réseau externe.</span>
                 </div>
               ) : (
                 <form onSubmit={handleSendReply} className="space-y-3">
@@ -120,29 +110,28 @@ export const MessageDetailDrawer: React.FC<MessageDetailDrawerProps> = ({
                     required
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
-                    placeholder="Tapez votre réponse officielle de l'agence El Bahia Prestige..."
-                    className="w-full p-3 rounded-xl bg-slate-50 dark:bg-dark-700 border border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-gold-500"
+                    placeholder="Saisissez un texte d'essai..."
+                    className="w-full p-3 rounded-xl bg-cream-100 dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 text-dark-900 dark:text-white text-xs focus:ring-2 focus:ring-terracotta-500"
                   />
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-xs shadow-gold flex items-center gap-2 transition-transform hover:scale-105"
+                    className="min-h-[44px] px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-xs flex items-center gap-2 transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>Envoyer la Réponse</span>
+                    <span>Simuler l&apos;Envoi</span>
                   </button>
                 </form>
               )}
             </div>
-
           </div>
         </div>
 
-        {/* Footer Actions */}
-        <div className="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-dark-900/50 flex items-center justify-between">
+        <div className="p-6 border-t border-dark-900/10 dark:border-cream-100/12 bg-cream-100 dark:bg-dark-900 flex items-center justify-between">
           {!message.isRead && (
             <button
+              type="button"
               onClick={() => onMarkAsRead(message.id)}
-              className="px-4 py-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold text-xs flex items-center gap-1.5 hover:bg-emerald-500/20 transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold text-xs flex items-center gap-1.5 hover:bg-emerald-500/20 transition-colors"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Marquer comme Lu</span>
@@ -150,14 +139,14 @@ export const MessageDetailDrawer: React.FC<MessageDetailDrawerProps> = ({
           )}
 
           <button
+            type="button"
             onClick={() => onDelete(message.id)}
-            className="px-4 py-2 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 font-semibold text-xs flex items-center gap-1.5 hover:bg-red-500/20 transition-colors ml-auto"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-red-500/12 text-red-600 dark:text-red-400 font-semibold text-xs flex items-center gap-1.5 hover:bg-red-500/20 transition-colors ml-auto"
           >
             <Trash2 className="w-4 h-4" />
-            <span>Supprimer le Message</span>
+            <span>Supprimer</span>
           </button>
         </div>
-
       </div>
     </div>
   );

@@ -43,7 +43,7 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({ prop
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <Link
           href="/biens"
-          className="inline-flex items-center gap-2 min-h-[44px] text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-gold-500 dark:hover:text-gold-400 transition-colors"
+          className="inline-flex items-center gap-2 min-h-[44px] text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-terracotta-500 dark:hover:text-terracotta-400 transition-colors"
         >
           <ChevronLeft className="w-4 h-4" />
           <span>Retour au Catalogue des Biens</span>
@@ -52,22 +52,21 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({ prop
 
       {/* HERO GALLERY */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-        <div className="relative h-[360px] sm:h-[520px] lg:h-[600px] w-full rounded-3xl overflow-hidden shadow-luxury dark:shadow-luxury-dark bg-dark-900 group">
+        <div className="relative h-[340px] sm:h-[480px] lg:h-[560px] w-full rounded-2xl overflow-hidden border border-dark-900/12 dark:border-cream-100/12 bg-dark-900 group">
           <Image
             src={property.gallery[activeImageIndex] || property.mainImage}
             alt={`${property.title} — photo ${activeImageIndex + 1}`}
             fill
             priority
-            className="object-cover transition-all duration-700"
+            className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-dark-950/85 via-transparent to-black/25" />
 
-          {/* Navigation Arrows: Top-right dock on mobile so they never overlap title/status; centered edges on desktop */}
+          {/* Navigation Arrows */}
           <div className="absolute top-4 right-4 md:inset-x-4 md:top-1/2 md:-translate-y-1/2 flex items-center justify-end md:justify-between gap-2 z-20 pointer-events-none">
             <button
               type="button"
               onClick={handlePrevImage}
-              className="pointer-events-auto min-w-[44px] min-h-[44px] rounded-full bg-dark-900/90 text-cream-100 border border-cream-100/20 flex items-center justify-center hover:bg-gold-500 hover:text-white transition-all opacity-100 md:opacity-0 md:group-hover:opacity-100"
+              className="pointer-events-auto min-w-[44px] min-h-[44px] rounded-xl bg-dark-900/90 text-cream-100 border border-cream-100/20 flex items-center justify-center hover:bg-terracotta-500 hover:text-white transition-colors"
               aria-label="Image précédente"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -75,31 +74,31 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({ prop
             <button
               type="button"
               onClick={handleNextImage}
-              className="pointer-events-auto min-w-[44px] min-h-[44px] rounded-full bg-dark-900/90 text-cream-100 border border-cream-100/20 flex items-center justify-center hover:bg-gold-500 hover:text-white transition-all opacity-100 md:opacity-0 md:group-hover:opacity-100"
+              className="pointer-events-auto min-w-[44px] min-h-[44px] rounded-xl bg-dark-900/90 text-cream-100 border border-cream-100/20 flex items-center justify-center hover:bg-terracotta-500 hover:text-white transition-colors"
               aria-label="Image suivante"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Overlay Info */}
-          <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
+          {/* Caption Strip */}
+          <div className="absolute inset-x-0 bottom-0 z-10 bg-dark-950/90 border-t border-cream-100/12 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-white">
             <div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gold-500 text-white mb-2 inline-block">
+              <span className="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-terracotta-500 text-white mb-2 inline-block">
                 {property.status} • {property.type}
               </span>
-              <h1 className="font-serif text-2xl sm:text-4xl font-bold">{property.title}</h1>
+              <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold">{property.title}</h1>
               <p className="text-xs sm:text-sm text-slate-200 flex items-center gap-1.5 mt-1">
-                <MapPin className="w-4 h-4 text-gold-400 shrink-0" />
+                <MapPin className="w-4 h-4 text-terracotta-400 shrink-0" />
                 {property.location.neighborhood}, {property.location.city} ({property.location.wilaya})
               </p>
             </div>
 
             <div className="sm:text-right">
-              <span className="text-[11px] uppercase tracking-wider text-slate-200 font-semibold block">
-                Prix de Vente
+              <span className="text-[11px] uppercase tracking-wider text-slate-300 font-semibold block">
+                Prix Indicatif
               </span>
-              <span className="font-serif text-2xl sm:text-4xl font-bold text-gold-400">
+              <span className="font-display text-2xl sm:text-3xl font-bold text-terracotta-400">
                 {property.priceFormatted}
               </span>
             </div>
@@ -114,9 +113,9 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({ prop
               type="button"
               onClick={() => setActiveImageIndex(idx)}
               aria-label={`Afficher la vue ${idx + 1} de ${property.title}`}
-              className={`relative h-20 w-32 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
+              className={`relative h-20 w-32 rounded-xl overflow-hidden border-2 shrink-0 transition-opacity ${
                 activeImageIndex === idx
-                  ? 'border-gold-500 scale-105'
+                  ? 'border-terracotta-500 opacity-100'
                   : 'border-transparent opacity-65 hover:opacity-100'
               }`}
             >
@@ -133,76 +132,73 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({ prop
 
       {/* MAIN CONTENT GRID */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-8 space-y-10">
+        <div className="lg:col-span-8 space-y-8">
           {/* Key Specs */}
           <RevealOnScroll>
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/12 shadow-luxury dark:shadow-luxury-dark grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+            <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/12 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
               <div className="space-y-1">
-                <Maximize2 className="w-5 h-5 text-gold-500 dark:text-gold-400 mx-auto" />
+                <Maximize2 className="w-5 h-5 text-terracotta-500 dark:text-terracotta-400 mx-auto" />
                 <span className="font-bold text-dark-900 dark:text-cream-100 block text-lg">
                   {property.features.surface} m²
                 </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400">Surface Utile</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">Surface</span>
               </div>
               <div className="space-y-1">
-                <BedDouble className="w-5 h-5 text-gold-500 dark:text-gold-400 mx-auto" />
+                <BedDouble className="w-5 h-5 text-terracotta-500 dark:text-terracotta-400 mx-auto" />
                 <span className="font-bold text-dark-900 dark:text-cream-100 block text-lg">
                   {property.features.bedrooms} Chambres
                 </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400">Suites Prisées</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">Couchages</span>
               </div>
               <div className="space-y-1">
-                <Bath className="w-5 h-5 text-gold-500 dark:text-gold-400 mx-auto" />
+                <Bath className="w-5 h-5 text-terracotta-500 dark:text-terracotta-400 mx-auto" />
                 <span className="font-bold text-dark-900 dark:text-cream-100 block text-lg">
                   {property.features.bathrooms} SDB
                 </span>
                 <span className="text-xs text-slate-500 dark:text-slate-400">Salles de Bain</span>
               </div>
               <div className="space-y-1">
-                <Calendar className="w-5 h-5 text-gold-500 dark:text-gold-400 mx-auto" />
+                <Calendar className="w-5 h-5 text-terracotta-500 dark:text-terracotta-400 mx-auto" />
                 <span className="font-bold text-dark-900 dark:text-cream-100 block text-lg">
                   {property.yearBuilt}
                 </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400">Construction</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">Année</span>
               </div>
             </div>
           </RevealOnScroll>
 
           {/* Description */}
           <RevealOnScroll>
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/12 shadow-luxury dark:shadow-luxury-dark space-y-4">
-              <h2 className="font-serif text-2xl font-bold text-dark-900 dark:text-cream-100">
-                Présentation Détaillée du Bien
+            <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/12 space-y-4">
+              <h2 className="font-display text-2xl font-bold text-dark-900 dark:text-cream-100">
+                Descriptif Technique
               </h2>
 
               <div
-                className={`text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 overflow-hidden transition-all duration-500 ${
-                  descriptionExpanded ? 'max-h-[1000px]' : 'max-h-36 relative'
+                className={`text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed space-y-4 ${
+                  descriptionExpanded ? '' : 'line-clamp-3'
                 }`}
               >
                 <p>{property.description}</p>
-                {!descriptionExpanded && (
-                  <div className="absolute bottom-0 left-0 right-0 h-14 bg-gradient-to-t from-white dark:from-dark-800 to-transparent pointer-events-none" />
-                )}
               </div>
 
               <button
                 type="button"
                 onClick={() => setDescriptionExpanded(!descriptionExpanded)}
-                className="min-h-[44px] text-xs font-bold text-gold-500 dark:text-gold-400 hover:underline flex items-center gap-1.5 pt-1"
+                className="min-h-[44px] text-xs font-bold text-terracotta-500 dark:text-terracotta-400 hover:underline flex items-center gap-1.5"
               >
-                <span>{descriptionExpanded ? 'Réduire la description' : 'Lire toute la description'}</span>
+                <span>{descriptionExpanded ? 'Réduire le descriptif' : 'Lire la suite'}</span>
                 <ChevronDown className={`w-4 h-4 transition-transform ${descriptionExpanded ? 'rotate-180' : ''}`} />
               </button>
 
               <div className="pt-6 border-t border-dark-900/10 dark:border-cream-100/12 space-y-3">
-                <h3 className="font-semibold text-dark-900 dark:text-cream-100 text-sm uppercase tracking-wider">
-                  Points Forts Architecturaux
+                <h3 className="font-semibold text-dark-900 dark:text-cream-100 text-xs uppercase tracking-wider">
+                  Éléments Clés
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700 dark:text-slate-300">
                   {property.highlights.map((h, i) => (
                     <div key={i} className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-gold-500 dark:text-gold-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-terracotta-500 dark:text-terracotta-400 shrink-0" />
                       <span>{h}</span>
                     </div>
                   ))}
@@ -218,12 +214,12 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({ prop
 
           {/* Localisation Map */}
           <RevealOnScroll>
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/12 shadow-luxury dark:shadow-luxury-dark space-y-4">
-              <h2 className="font-serif text-2xl font-bold text-dark-900 dark:text-cream-100">
-                Localisation Prisée ({property.location.neighborhood})
+            <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/12 space-y-4">
+              <h2 className="font-display text-2xl font-bold text-dark-900 dark:text-cream-100">
+                Situation Géographique ({property.location.neighborhood})
               </h2>
 
-              <div className="relative h-64 w-full rounded-2xl overflow-hidden bg-dark-900 border border-cream-100/12 flex items-center justify-center">
+              <div className="relative h-60 w-full rounded-xl overflow-hidden bg-dark-900 border border-cream-100/12 flex items-center justify-center">
                 <svg
                   viewBox="0 0 600 260"
                   className="absolute inset-0 w-full h-full opacity-35"
@@ -235,10 +231,10 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({ prop
                 </svg>
 
                 <div className="relative z-10 flex flex-col items-center">
-                  <div className="w-12 h-12 rounded-full bg-gold-500 text-white flex items-center justify-center shadow-gold">
-                    <MapPin className="w-6 h-6" />
+                  <div className="w-11 h-11 rounded-xl bg-terracotta-500 text-white flex items-center justify-center">
+                    <MapPin className="w-5 h-5" />
                   </div>
-                  <span className="mt-2.5 px-4 py-1.5 rounded-full bg-dark-950 text-cream-100 text-xs font-bold border border-gold-400/40">
+                  <span className="mt-2.5 px-3.5 py-1.5 rounded-lg bg-dark-950 text-cream-100 text-xs font-semibold border border-terracotta-400/40">
                     {property.location.neighborhood}, {property.location.city}
                   </span>
                 </div>
@@ -247,25 +243,25 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({ prop
           </RevealOnScroll>
         </div>
 
-        {/* Right Column: Contact Form */}
+        {/* Right Column: Demo Contact Form */}
         <div className="lg:col-span-4">
-          <div className="sticky top-24 p-6 sm:p-8 rounded-3xl bg-dark-900 text-cream-100 shadow-luxury space-y-6 border border-cream-100/12">
+          <div className="sticky top-24 p-6 sm:p-7 rounded-2xl bg-dark-900 text-cream-100 space-y-5 border border-cream-100/12">
             <div>
-              <span className="text-[11px] uppercase font-bold tracking-widest text-gold-400 block mb-1">
-                Demande de Visite Privée
+              <span className="text-[11px] uppercase font-bold tracking-widest text-terracotta-400 block mb-1">
+                Formulaire de Démonstration
               </span>
-              <h2 className="font-serif text-2xl font-bold text-white">Contactez nos Conseillers</h2>
+              <h2 className="font-display text-2xl font-bold text-white">Demander une Visite</h2>
               <p className="text-xs text-slate-300 mt-1">
-                Conseiller dédié pour ce dossier à {property.location.neighborhood} / Oran.
+                Secteur {property.location.neighborhood} — simulation locale sans envoi serveur.
               </p>
             </div>
 
             {formSubmitted ? (
-              <div className="p-6 rounded-2xl bg-emerald-950 border border-emerald-500/40 text-center space-y-3">
+              <div className="p-6 rounded-xl bg-emerald-950 border border-emerald-500/40 text-center space-y-3">
                 <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
-                <h3 className="font-bold text-white text-sm">Demande Enregistrée</h3>
+                <h3 className="font-bold text-white text-sm">Simulation Validée</h3>
                 <p className="text-xs text-emerald-200">
-                  Simulation front-end : un conseiller vous contacterait dans les plus brefs délais.
+                  Interface de test front-end : aucune donnée n&apos;est transmise à un tiers.
                 </p>
               </div>
             ) : (
@@ -278,27 +274,27 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({ prop
               >
                 <div>
                   <label htmlFor="detail-name" className="block text-slate-200 font-semibold mb-1">
-                    Nom &amp; Prénom
+                    Nom complet (exemple)
                   </label>
                   <input
                     id="detail-name"
                     type="text"
                     required
-                    placeholder="ex. Dr. Karim Benali"
-                    className="w-full min-h-[44px] p-3 rounded-xl bg-dark-800 border border-cream-100/15 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400"
+                    placeholder="Nom Démo"
+                    className="w-full min-h-[44px] p-3 rounded-xl bg-dark-800 border border-cream-100/15 text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-400"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="detail-tel" className="block text-slate-200 font-semibold mb-1">
-                    Téléphone Mobile
+                    Téléphone fictif
                   </label>
                   <input
                     id="detail-tel"
                     type="tel"
                     required
                     placeholder="06 00 00 00 00"
-                    className="w-full min-h-[44px] p-3 rounded-xl bg-dark-800 border border-cream-100/15 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400"
+                    className="w-full min-h-[44px] p-3 rounded-xl bg-dark-800 border border-cream-100/15 text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-400"
                   />
                 </div>
 
@@ -310,41 +306,38 @@ export const PropertyDetailClient: React.FC<PropertyDetailClientProps> = ({ prop
                     id="detail-email"
                     type="email"
                     required
-                    placeholder="votre@email.com"
-                    className="w-full min-h-[44px] p-3 rounded-xl bg-dark-800 border border-cream-100/15 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400"
+                    placeholder="nom@exemple.invalid"
+                    className="w-full min-h-[44px] p-3 rounded-xl bg-dark-800 border border-cream-100/15 text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-400"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="detail-msg" className="block text-slate-200 font-semibold mb-1">
-                    Votre Message
+                    Message
                   </label>
                   <textarea
                     id="detail-msg"
                     rows={3}
-                    defaultValue={`Bonjour, je souhaite programmer une visite privée pour le bien "${property.title}" (${property.priceFormatted}).`}
-                    className="w-full p-3 rounded-xl bg-dark-800 border border-cream-100/15 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400"
+                    defaultValue={`Demande de dossier technique pour "${property.title}" (${property.priceFormatted}).`}
+                    className="w-full p-3 rounded-xl bg-dark-800 border border-cream-100/15 text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-400"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full min-h-[48px] py-3.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                  className="w-full min-h-[48px] py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Solliciter une Visite Privée</span>
+                  <span>Simuler l&apos;envoi</span>
                 </button>
               </form>
             )}
 
-            <div className="pt-4 border-t border-dark-700 text-center space-y-2">
-              <p className="text-[11px] text-slate-300">Ou contact direct par téléphone :</p>
-              <a
-                href="tel:+21341559090"
-                className="inline-flex items-center justify-center min-h-[44px] gap-2 font-bold text-gold-400 hover:text-gold-300 transition-colors"
-              >
-                <Phone className="w-4 h-4" /> +213 (0) 41 55 90 90
-              </a>
+            <div className="pt-4 border-t border-dark-700 text-center space-y-1">
+              <p className="text-[11px] text-slate-300">Ligne de démonstration :</p>
+              <span className="inline-flex items-center justify-center min-h-[44px] gap-2 font-semibold text-terracotta-400">
+                <Phone className="w-4 h-4" /> +213 (0) 00 00 00 00
+              </span>
             </div>
           </div>
         </div>

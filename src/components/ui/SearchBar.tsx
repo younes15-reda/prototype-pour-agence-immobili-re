@@ -24,7 +24,7 @@ export const SearchBar: React.FC = () => {
     <form
       onSubmit={handleSearch}
       aria-label="Recherche de biens immobiliers à Oran"
-      className="w-full max-w-5xl mx-auto p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 shadow-luxury dark:shadow-luxury-dark focus-within:ring-2 focus-within:ring-gold-500/60 transition-all duration-300"
+      className="w-full max-w-5xl mx-auto p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 focus-within:ring-2 focus-within:ring-terracotta-500/60 transition-colors"
     >
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3 sm:gap-4 items-center">
         {/* Type de bien */}
@@ -33,8 +33,8 @@ export const SearchBar: React.FC = () => {
             htmlFor="search-type"
             className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block mb-1 flex items-center gap-1.5"
           >
-            <Home className="w-3.5 h-3.5 text-gold-500 dark:text-gold-400" />
-            <span>Type de Bien</span>
+            <Home className="w-3.5 h-3.5 text-terracotta-500 dark:text-terracotta-400" />
+            <span>Typologie</span>
           </label>
           <div className="relative">
             <select
@@ -47,13 +47,13 @@ export const SearchBar: React.FC = () => {
                 Tous les biens
               </option>
               <option value="Villa" className="text-dark-900 bg-white dark:text-cream-100 dark:bg-dark-800">
-                Villa d&apos;Exception
+                Villa Contemporaine
               </option>
               <option value="Penthouse" className="text-dark-900 bg-white dark:text-cream-100 dark:bg-dark-800">
                 Penthouse
               </option>
               <option value="Appartement" className="text-dark-900 bg-white dark:text-cream-100 dark:bg-dark-800">
-                Appartement Haut Standing
+                Appartement
               </option>
               <option value="Local Commercial" className="text-dark-900 bg-white dark:text-cream-100 dark:bg-dark-800">
                 Local Commercial
@@ -69,8 +69,8 @@ export const SearchBar: React.FC = () => {
             htmlFor="search-neighborhood"
             className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block mb-1 flex items-center gap-1.5"
           >
-            <MapPin className="w-3.5 h-3.5 text-gold-500 dark:text-gold-400" />
-            <span>Quartier d&apos;Oran</span>
+            <MapPin className="w-3.5 h-3.5 text-terracotta-500 dark:text-terracotta-400" />
+            <span>Quartier</span>
           </label>
           <div className="relative">
             <select
@@ -97,7 +97,7 @@ export const SearchBar: React.FC = () => {
               <option value="Millénium" className="text-dark-900 bg-white dark:text-cream-100 dark:bg-dark-800">
                 Millénium
               </option>
-              <option value="Courbet / Centre-Ville" className="text-dark-900 bg-white dark:text-cream-100 dark:bg-dark-800">
+              <option value="Courbet" className="text-dark-900 bg-white dark:text-cream-100 dark:bg-dark-800">
                 Courbet / Centre-Ville
               </option>
             </select>
@@ -111,7 +111,7 @@ export const SearchBar: React.FC = () => {
             htmlFor="search-budget"
             className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 block mb-1 flex items-center gap-1.5"
           >
-            <DollarSign className="w-3.5 h-3.5 text-gold-500 dark:text-gold-400" />
+            <DollarSign className="w-3.5 h-3.5 text-terracotta-500 dark:text-terracotta-400" />
             <span>Budget Max</span>
           </label>
           <div className="relative">
@@ -145,10 +145,10 @@ export const SearchBar: React.FC = () => {
         <div className="h-full flex items-center pt-1 md:pt-0">
           <button
             type="submit"
-            className="w-full min-h-[48px] py-3.5 px-6 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[48px] py-3.5 px-6 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
           >
             <Search className="w-4 h-4" />
-            <span>Rechercher</span>
+            <span>Filtrer le Catalogue</span>
           </button>
         </div>
       </div>

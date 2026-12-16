@@ -40,35 +40,35 @@ export const Header: React.FC = () => {
   const navLinks = [
     { name: 'Accueil', href: '/' },
     { name: 'Catalogue', href: '/biens' },
-    { name: 'Expertise', href: '/a-propos' },
+    { name: 'Méthode', href: '/a-propos' },
     { name: 'Contact', href: '/contact' },
     { name: 'Admin', href: '/admin' },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 pt-safe transition-colors duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 pt-safe transition-colors duration-200 ${
         scrolled
-          ? 'py-2.5 bg-cream-100/95 dark:bg-dark-900/95 border-b border-dark-900/10 dark:border-cream-100/12 shadow-luxury dark:shadow-luxury-dark'
-          : 'py-3.5 bg-cream-100/90 dark:bg-dark-900/90 border-b border-transparent'
+          ? 'py-2.5 bg-cream-100/95 dark:bg-dark-900/95 border-b border-dark-900/12 dark:border-cream-100/12'
+          : 'py-3.5 bg-cream-100/95 dark:bg-dark-900/95 border-b border-dark-900/8 dark:border-cream-100/8'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group min-h-[44px]">
-            <div className="w-10 h-10 rounded-xl bg-gold-500 flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shrink-0">
+          {/* Brand Logo */}
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 min-h-[44px] shrink-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-terracotta-500 flex items-center justify-center shrink-0">
               <Building2 className="w-5 h-5 text-white" />
             </div>
-            <div className="leading-tight">
-              <span className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-dark-900 dark:text-cream-100 flex items-center gap-1.5">
-                El Bahia{' '}
-                <span className="text-gold-500 dark:text-gold-400 font-sans font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">
-                  Prestige
+            <div className="leading-tight whitespace-nowrap">
+              <span className="font-display text-base sm:text-xl font-bold tracking-tight text-dark-900 dark:text-cream-100 flex items-baseline gap-1.5">
+                <span>El Bahia</span>
+                <span className="text-terracotta-500 dark:text-terracotta-400 font-sans font-semibold text-[11px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.16em]">
+                  Architecture
                 </span>
               </span>
-              <span className="text-[11px] uppercase tracking-widest text-slate-600 dark:text-slate-300 block font-medium whitespace-nowrap">
-                Immobilier • Oran
+              <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-600 dark:text-slate-300 block font-medium">
+                Oran • Prototype Démo
               </span>
             </div>
           </Link>
@@ -83,13 +83,13 @@ export const Header: React.FC = () => {
                   href={link.href}
                   className={`min-h-[44px] inline-flex items-center text-sm font-medium transition-colors relative py-1 ${
                     isActive
-                      ? 'text-gold-500 dark:text-gold-400 font-semibold'
-                      : 'text-dark-900 dark:text-cream-100 hover:text-gold-500 dark:hover:text-gold-400'
+                      ? 'text-terracotta-500 dark:text-terracotta-400 font-semibold'
+                      : 'text-dark-900 dark:text-cream-100 hover:text-terracotta-500 dark:hover:text-terracotta-400'
                   }`}
                 >
                   {link.name}
                   {isActive && (
-                    <span className="absolute bottom-1 left-0 right-0 h-0.5 bg-gold-500 dark:bg-gold-400" />
+                    <span className="absolute bottom-1 left-0 right-0 h-0.5 bg-terracotta-500 dark:bg-terracotta-400" />
                   )}
                 </Link>
               );
@@ -101,18 +101,18 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={toggleDarkMode}
-              className="min-w-[44px] min-h-[44px] rounded-xl bg-cream-200 dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 text-dark-900 dark:text-cream-100 hover:border-gold-500 flex items-center justify-center transition-colors"
+              className="min-w-[44px] min-h-[44px] rounded-xl bg-cream-200 dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 text-dark-900 dark:text-cream-100 hover:border-terracotta-500 flex items-center justify-center transition-colors"
               aria-label={darkMode ? 'Activer le mode jour' : 'Activer le mode nuit'}
             >
-              {darkMode ? <Sun className="w-4 h-4 text-gold-400" /> : <Moon className="w-4 h-4 text-dark-900" />}
+              {darkMode ? <Sun className="w-4 h-4 text-terracotta-400" /> : <Moon className="w-4 h-4 text-dark-900" />}
             </button>
 
             <Link
               href="/contact"
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-semibold text-sm flex items-center gap-2 transition-colors"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm flex items-center gap-2 transition-colors"
             >
               <PhoneCall className="w-4 h-4" />
-              <span>Estimation Privée</span>
+              <span>Prendre Contact</span>
             </Link>
           </div>
 
@@ -121,7 +121,7 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={toggleDarkMode}
-              className="min-w-[44px] min-h-[44px] rounded-xl bg-cream-200 dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 text-dark-900 dark:text-gold-400 flex items-center justify-center"
+              className="min-w-[44px] min-h-[44px] rounded-xl bg-cream-200 dark:bg-dark-800 border border-dark-900/12 dark:border-cream-100/15 text-dark-900 dark:text-terracotta-400 flex items-center justify-center"
               aria-label={darkMode ? 'Activer le mode jour' : 'Activer le mode nuit'}
             >
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -142,7 +142,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile Navigation Drawer */}
       <div
-        className={`lg:hidden bg-cream-100 dark:bg-dark-900 border-b border-dark-900/12 dark:border-cream-100/15 px-5 overflow-hidden transition-all duration-300 ease-out ${
+        className={`lg:hidden bg-cream-100 dark:bg-dark-900 border-b border-dark-900/12 dark:border-cream-100/15 px-5 overflow-hidden transition-all duration-200 ${
           mobileMenuOpen ? 'max-h-[440px] py-5 opacity-100' : 'max-h-0 py-0 opacity-0 pointer-events-none'
         }`}
       >
@@ -154,21 +154,21 @@ export const Header: React.FC = () => {
               onClick={() => setMobileMenuOpen(false)}
               className={`min-h-[46px] text-base font-medium flex items-center justify-between py-2.5 border-b border-dark-900/10 dark:border-cream-100/10 ${
                 pathname === link.href
-                  ? 'text-gold-500 dark:text-gold-400 font-semibold'
+                  ? 'text-terracotta-500 dark:text-terracotta-400 font-semibold'
                   : 'text-dark-900 dark:text-cream-100'
               }`}
             >
               <span>{link.name}</span>
-              <ChevronRight className="w-4 h-4 text-gold-500 dark:text-gold-400" />
+              <ChevronRight className="w-4 h-4 text-terracotta-500 dark:text-terracotta-400" />
             </Link>
           ))}
           <Link
             href="/contact"
             onClick={() => setMobileMenuOpen(false)}
-            className="mt-4 min-h-[48px] w-full text-center py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-semibold text-sm flex items-center justify-center gap-2"
+            className="mt-4 min-h-[48px] w-full text-center py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm flex items-center justify-center gap-2"
           >
             <PhoneCall className="w-4 h-4" />
-            <span>Estimation Privée</span>
+            <span>Prendre Contact</span>
           </Link>
         </nav>
       </div>

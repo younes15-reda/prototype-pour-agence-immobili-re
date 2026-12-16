@@ -14,96 +14,94 @@ export interface AdminMessage {
   status: 'Nouveau' | 'En cours' | 'Traité';
 }
 
-export interface AdminStat {
-  activeProperties: number;
-  soldThisMonth: number;
-  unreadMessages: number;
-  totalViews: number;
-}
-
 export const INITIAL_ADMIN_MESSAGES: AdminMessage[] = [
   {
-    id: 'msg-101',
-    senderName: 'Karim HADJ-SAID',
-    senderPhone: '06 61 24 55 89',
-    senderEmail: 'karim.hs@gmail.com',
+    id: 'msg-demo-01',
+    senderName: 'Profil Démo 01',
+    senderPhone: '06 00 00 00 01',
+    senderEmail: 'demo-01@exemple.invalid',
     neighborhood: 'Canastel',
     type: 'Achat',
-    subject: 'Demande d\'information Villa Canastel (prop-01)',
-    message: 'Bonjour, je réside actuellement à l\'étranger et je souhaite me porter acquéreur de la villa d\'exception sur Canastel. Est-il possible d\'organiser une visite virtuelle ou un appel téléphonique avec M. Benalia ? Merci.',
-    date: '2024-11-04 14:30',
+    subject: 'Demande de fiche technique — Villa Canastel (prop-01)',
+    message:
+      'Message de démonstration : souhait d’obtenir les cotes du terrain et le descriptif des menuiseries pour le dossier référence prop-01.',
+    date: 'Démo 01',
     isRead: false,
     status: 'Nouveau',
   },
   {
-    id: 'msg-102',
-    senderName: 'Sara BOUKHATEM',
-    senderPhone: '05 50 12 34 56',
-    senderEmail: 'sara.boukhatem@outlook.fr',
+    id: 'msg-demo-02',
+    senderName: 'Profil Démo 02',
+    senderPhone: '06 00 00 00 02',
+    senderEmail: 'demo-02@exemple.invalid',
     neighborhood: 'Akid Lotfi',
     type: 'Estimation',
-    subject: 'Demande d\'estimation Penthouse Akid Lotfi (240 m²)',
-    message: 'Bonjour l\'équipe El Bahia, j\'aimerais faire estimer mon appartement de type penthouse situé en duplex à Akid Lotfi. Il est entièrement rénové avec matériaux italiens. Merci de me recontacter.',
-    date: '2024-11-04 11:15',
+    subject: 'Simulation d’estimation — Appartement Akid Lotfi',
+    message:
+      'Message de démonstration : test de réception d’une demande d’évaluation indicative pour un bien de 240 m² sur le secteur Akid Lotfi.',
+    date: 'Démo 02',
     isRead: false,
     status: 'Nouveau',
   },
   {
-    id: 'msg-103',
-    senderName: 'Dr. Yassine BELKACEM',
-    senderPhone: '07 70 88 99 00',
-    senderEmail: 'y.belkacem@clinic-oran.dz',
+    id: 'msg-demo-03',
+    senderName: 'Profil Démo 03',
+    senderPhone: '06 00 00 00 03',
+    senderEmail: 'demo-03@exemple.invalid',
     neighborhood: 'Point du Jour',
     type: 'Vente',
-    subject: 'Mise en vente Villa Contemporaine Point du Jour',
-    message: 'Nous souhaitons confier l\'exclusivité de la vente de notre villa de 450 m² avec piscine située au Point du Jour à votre agence. Quels sont vos taux de commission et délais moyens ?',
-    date: '2024-11-03 18:45',
+    subject: 'Mise en catalogue démo — Secteur Point du Jour',
+    message:
+      'Message de démonstration : exemple de dossier vendeur incluant plans architecturaux et livret de présentation.',
+    date: 'Démo 03',
     isRead: true,
     status: 'En cours',
   },
   {
-    id: 'msg-104',
-    senderName: 'Nadia MECHERI',
-    senderPhone: '06 99 44 22 11',
-    senderEmail: 'nadia.m@yahoo.fr',
+    id: 'msg-demo-04',
+    senderName: 'Profil Démo 04',
+    senderPhone: '06 00 00 00 04',
+    senderEmail: 'demo-04@exemple.invalid',
     neighborhood: 'Les Dunes',
     type: 'Achat',
-    subject: 'Recherche villa vue mer Les Dunes',
-    message: 'Bonjour, nous recherchons une résidence secondaire pieds dans l\'eau ou vue mer sur la corniche d\'Oran. Notre budget se situe autour de 140 Millions DA.',
-    date: '2024-11-02 09:20',
+    subject: 'Recherche littorale — Secteur Les Dunes',
+    message:
+      'Message de démonstration : critère de sélection sur le littoral ouest avec accès terrasse.',
+    date: 'Démo 04',
     isRead: true,
     status: 'Traité',
   },
   {
-    id: 'msg-105',
-    senderName: 'SARL ORAN LOGISTIQUE',
-    senderPhone: '041 55 10 20',
-    senderEmail: 'direction@oran-logistique.dz',
+    id: 'msg-demo-05',
+    senderName: 'Organisation Démo 05',
+    senderPhone: '06 00 00 00 05',
+    senderEmail: 'demo-05@exemple.invalid',
     neighborhood: 'Millénium',
     type: 'Autre',
-    subject: 'Acquisition Immeuble de bureaux Millénium',
-    message: 'Nous cherchons un immeuble complet de bureaux R+4 sur l\'axe boulevard Millénium pour notre siège social. Disponibilité souhaitée début 2025.',
-    date: '2024-11-01 16:00',
+    subject: 'Renseignement surface tertiaire — Millénium',
+    message:
+      'Message de démonstration : demande d’information sur les locaux vitrés en pied d’immeuble sur l’axe Millénium.',
+    date: 'Démo 05',
     isRead: true,
     status: 'Traité',
   },
 ];
 
 export const MOCK_TRAFFIC_DATA = [
-  { day: '01 Nov', vues: 420, contacts: 12 },
-  { day: '02 Nov', vues: 580, contacts: 18 },
-  { day: '03 Nov', vues: 650, contacts: 24 },
-  { day: '04 Nov', vues: 890, contacts: 31 },
-  { day: '05 Nov', vues: 740, contacts: 22 },
-  { day: '06 Nov', vues: 950, contacts: 29 },
-  { day: '07 Nov', vues: 1120, contacts: 38 },
+  { day: 'J-6', vues: 42, contacts: 4 },
+  { day: 'J-5', vues: 58, contacts: 6 },
+  { day: 'J-4', vues: 65, contacts: 8 },
+  { day: 'J-3', vues: 89, contacts: 10 },
+  { day: 'J-2', vues: 74, contacts: 7 },
+  { day: 'J-1', vues: 95, contacts: 9 },
+  { day: 'Jour J', vues: 112, contacts: 12 },
 ];
 
 export const MOCK_DISTRIBUTION_BY_TYPE = [
-  { name: 'Villas', count: 3, value: 50 },
+  { name: 'Villas', count: 2, value: 33 },
   { name: 'Penthouses', count: 1, value: 17 },
-  { name: 'Appartements', count: 1, value: 17 },
-  { name: 'Commercial', count: 1, value: 16 },
+  { name: 'Appartements', count: 2, value: 33 },
+  { name: 'Commercial', count: 1, value: 17 },
 ];
 
 export const MOCK_PRICE_BY_NEIGHBORHOOD = [
@@ -115,10 +113,9 @@ export const MOCK_PRICE_BY_NEIGHBORHOOD = [
   { neighborhood: 'Courbet', priceM2: 195000 },
 ];
 
-// Helper functions for localStorage persistence
 const STORAGE_KEYS = {
-  PROPERTIES: 'elbahia_admin_properties_v2',
-  MESSAGES: 'elbahia_admin_messages_v2',
+  PROPERTIES: 'elbahia_admin_properties_v3',
+  MESSAGES: 'elbahia_admin_messages_v3',
 };
 
 export const getStoredProperties = (): Property[] => {
@@ -126,7 +123,7 @@ export const getStoredProperties = (): Property[] => {
   try {
     const data = localStorage.getItem(STORAGE_KEYS.PROPERTIES);
     return data ? JSON.parse(data) : PROPERTIES_DATA;
-  } catch (e) {
+  } catch {
     return PROPERTIES_DATA;
   }
 };
@@ -145,7 +142,7 @@ export const getStoredMessages = (): AdminMessage[] => {
   try {
     const data = localStorage.getItem(STORAGE_KEYS.MESSAGES);
     return data ? JSON.parse(data) : INITIAL_ADMIN_MESSAGES;
-  } catch (e) {
+  } catch {
     return INITIAL_ADMIN_MESSAGES;
   }
 };
