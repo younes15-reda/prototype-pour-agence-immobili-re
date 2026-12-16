@@ -24,3 +24,7 @@ Toutes les images intégrées dans ce prototype proviennent exclusivement soit d
 | **Appartement Haussmannien (`prop-06`)** | `haussmann-courbet.webp` / `haussmann-courbet-mobile.webp` | **Généré — Nano Banana** (`image-generator`) |
 | **Terrasse Piscine Miroir (galerie `prop-01`, `prop-04`)** | `room-terrace.webp` / `room-terrace-mobile.webp` | **Généré — Nano Banana** (`image-generator`) |
 | **Partage Social OpenGraph** | `public/og-image.jpg` / `og-architecture.webp` | **Généré — Nano Banana** (`image-generator`) |
+
+## 3. Typographie embarquée (OFL 1.1)
+
+- **Manrope** (variable `500–800`) et **Inter** (variable `400–700`) embarquées localement au format `.woff2` (`src/app/fonts/`, licence SIL Open Font License 1.1 via Fontsource).
