@@ -7,9 +7,9 @@ import { CountUpStat } from '@/components/ui/CountUpStat';
 const METHOD_STEPS = [
   {
     step: '01',
-    title: 'Relevé Architectural & Modélisation 3D',
+    title: 'Relevé Architectural & Parcours Photo',
     description:
-      'Chaque espace du penthouse type est structuré par aile (séjour, cuisine ouverte, suite, salle d’eau ardoise, terrasse) afin d’offrir une lecture fidèle des volumes et des circulations.',
+      'Chaque espace de l’appartement type est photographié en plan large homogène (entrée, séjour, cuisine ouverte, chambre, salle de bain, terrasse et façade) avec points de passage interactifs.',
   },
   {
     step: '02',
@@ -34,9 +34,9 @@ const METHOD_STEPS = [
 const DEMO_DIVISIONS = [
   {
     code: 'PÔLE 01',
-    title: 'Conception & Maquette 3D',
-    role: 'Rendu volumétrique & photogrammétrie de référence',
-    summary: 'Structuration des vues éclatées, plans orthogonaux et repères techniques interactifs.',
+    title: 'Conception & Visite Panoramique',
+    role: 'Photographie grand angle & parcours interactif',
+    summary: 'Structuration des enchaînements pièce par pièce, bascules jour/soir et points de passage cliquables.',
     image: '/prototype-pour-agence-immobili-re/images/hero-villa.webp',
   },
   {
@@ -71,7 +71,7 @@ export default function AboutPage() {
 
           <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
             Ce site constitue un prototype de démonstration front-end axé sur la clarté architecturale,
-            la visite 3D pièce par pièce et la lisibilité des fiches techniques.
+            la visite photo panoramique pièce par pièce et la lisibilité des fiches techniques.
           </p>
         </div>
       </section>
@@ -173,10 +173,10 @@ export default function AboutPage() {
           <div className="p-6 rounded-2xl bg-white dark:bg-dark-900 border border-dark-900/10 dark:border-cream-100/12 space-y-3">
             <Layers className="w-6 h-6 text-terracotta-500 dark:text-terracotta-400" />
             <h3 className="font-display text-lg font-bold text-dark-900 dark:text-cream-100">
-              Visite 3D &amp; Plan Synchronisés
+              Visite Photo Synchronisée
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Passage direct entre la maquette volumétrique interactive et la vue photographique de chaque pièce.
+              Passage fluide entre les sept vues panoramiques de l&apos;appartement avec bascule jour/soir.
             </p>
           </div>
 

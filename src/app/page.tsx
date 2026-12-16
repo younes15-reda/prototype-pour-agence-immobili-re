@@ -4,16 +4,15 @@ import { CATALOGUE_BENCHMARKS, TECHNICAL_PILLARS } from '@/data/properties';
 import { MOCK_PRICE_BY_NEIGHBORHOOD } from '@/data/mock-admin';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { CountUpStat } from '@/components/ui/CountUpStat';
-import { ApartmentExperienceSection } from '@/components/three/ApartmentExperienceSection';
-import { HeroInteractiveStage } from '@/components/home/HeroInteractiveStage';
+import { ApartmentExperienceSection } from '@/components/tour/ApartmentExperienceSection';
 import { MarketIndexIsland } from '@/components/home/MarketIndexIsland';
 import { FeaturedPortfolioIsland } from '@/components/home/FeaturedPortfolioIsland';
-import { ArrowDown, ArrowRight, Box, MapPin } from 'lucide-react';
+import { ArrowDown, ArrowRight, Camera, MapPin } from 'lucide-react';
 
 export default function HomePage() {
   return (
     <div className="space-y-20 sm:space-y-24 pb-20 overflow-x-clip">
-      {/* SECTION 1: EDITORIAL HERO (Server-rendered for instant mobile LCP) */}
+      {/* SECTION 1: EDITORIAL HERO (Pure static SSR HTML + immediate preloaded LCP WebP) */}
       <section className="relative min-h-[calc(100svh-5rem)] flex flex-col justify-between pt-6 sm:pt-10 pb-10 sm:pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow flex flex-col justify-center">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -27,17 +26,17 @@ export default function HomePage() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed max-w-xl">
-                Explorez le plan en 3D et les vues intérieures de nos résidences types avant toute
-                visite sur site. Prototype front-end de présentation immobilière.
+                Parcourez pièce par pièce les vues intérieures et la terrasse d&apos;une résidence
+                côtière avant toute visite sur site. Prototype front-end de présentation immobilière.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <a
-                  href="#visite-3d"
+                  href="#visite-photo"
                   className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors"
                 >
-                  <Box className="w-4 h-4" />
-                  <span>Explorer le Simulateur 3D</span>
+                  <Camera className="w-4 h-4" />
+                  <span>Démarrer la Visite Photo</span>
                 </a>
 
                 <Link
@@ -51,8 +50,32 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-6 relative">
-              <div className="relative h-[250px] sm:h-[360px] lg:h-[460px] w-full rounded-2xl overflow-hidden border border-dark-900/12 dark:border-cream-100/15 bg-dark-900">
-                <HeroInteractiveStage />
+              <div className="relative h-[240px] sm:h-[360px] lg:h-[460px] w-full rounded-2xl overflow-hidden border border-dark-900/12 dark:border-cream-100/15 bg-dark-900">
+                <picture className="block w-full h-full">
+                  <source
+                    media="(max-width: 767px)"
+                    srcSet="/prototype-pour-agence-immobili-re/images/hero-villa-mobile.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="/prototype-pour-agence-immobili-re/images/hero-villa.webp"
+                    alt="Villa contemporaine en pierre calcaire à Canastel surplombant la baie d'Oran et sa piscine à débordement"
+                    width={1440}
+                    height={810}
+                    fetchPriority="high"
+                    loading="eager"
+                    decoding="sync"
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+                  <span className="px-3 py-1.5 rounded-lg bg-dark-950/90 border border-cream-100/15 text-xs font-semibold text-cream-100">
+                    Canastel • Côte Oranaise
+                  </span>
+                  <span className="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-dark-950/90 border border-cream-100/15 text-xs font-display font-bold text-terracotta-400">
+                    195 – 820 m²
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -66,18 +89,18 @@ export default function HomePage() {
         {/* Scroll Cue */}
         <div className="relative z-10 hidden sm:flex flex-col items-center justify-center mt-6 text-slate-600 dark:text-slate-300">
           <a
-            href="#visite-3d"
+            href="#visite-photo"
             className="min-h-[44px] px-4 inline-flex items-center justify-center gap-2 hover:text-terracotta-500 dark:hover:text-terracotta-400 transition-colors"
           >
             <span className="text-xs uppercase tracking-widest font-semibold">
-              Accéder à la Visite 3D &amp; Photos
+              Accéder à la Visite Photo Interactive
             </span>
             <ArrowDown className="w-4 h-4 text-terracotta-500 dark:text-terracotta-400" />
           </a>
         </div>
       </section>
 
-      {/* SECTION 2: 3D & REAL PHOTO APARTMENT SIMULATOR */}
+      {/* SECTION 2: PANORAMIC PHOTO TOUR SIMULATOR */}
       <ApartmentExperienceSection />
 
       {/* SECTION 3: INDICATIVE NEIGHBORHOODS & CHART */}
@@ -148,7 +171,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 5: ARCHITECTURAL SPECIFICATIONS (REPLACES FAKE CLIENT REVIEWS) */}
+      {/* SECTION 5: ARCHITECTURAL SPECIFICATIONS */}
       <section className="bg-dark-950 text-cream-100 py-14 sm:py-18 border-y border-cream-100/12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl space-y-2.5">
@@ -156,7 +179,7 @@ export default function HomePage() {
               Cahier Technique
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
-              Standards Architecturaux du Penthouse Modélisé
+              Standards Architecturaux de la Résidence Présentée
             </h2>
           </div>
 

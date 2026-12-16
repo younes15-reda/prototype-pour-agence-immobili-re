@@ -118,7 +118,7 @@ export const PROPERTIES_DATA: Property[] = [
       'Occupant le dernier niveau d’une résidence récente avec ascenseur à accès privatif, ce penthouse réunit un séjour double orientation de 68 m², une cuisine avec îlot pierre, une suite parentale avec salle d’eau ardoise et 140 m² de terrasse.',
     highlights: [
       'Ascenseur à contrôle par badge jusqu’au palier privatif',
-      'Distribution visible dans le simulateur 3D en page d’accueil',
+      'Distribution complète consultable dans la visite photo interactive',
       'Chauffage au sol et climatisation gainable multi-zones',
       'Deux emplacements de stationnement en sous-sol sécurisé',
     ],
@@ -289,8 +289,8 @@ export const PROPERTIES_DATA: Property[] = [
 export const CATALOGUE_BENCHMARKS = [
   { label: 'Biens au catalogue démo', value: PROPERTIES_DATA.length, suffix: '', icon: 'Building2' },
   { label: 'Quartiers oranais couverts', value: 6, suffix: '', icon: 'MapPin' },
-  { label: 'Surface Penthouse 3D', value: 340, suffix: ' m²', icon: 'Maximize2' },
-  { label: 'Pièces modélisées en 3D', value: 6, suffix: '', icon: 'Layers' },
+  { label: 'Surface habitable visitable', value: 192, suffix: ' m²', icon: 'Maximize2' },
+  { label: 'Pièces en visite photo', value: 7, suffix: '', icon: 'Layers' },
 ];
 
 export const MARKET_EVOLUTION_DATA = [
@@ -328,9 +328,9 @@ export const TECHNICAL_PILLARS = [
   {
     id: 'pillar-plan',
     code: '03',
-    title: 'Cohérence entre Plan 3D et Vues Réelles',
+    title: 'Parcours Photo Cohérent Pièce par Pièce',
     summary:
-      'Chaque zone de la résidence (séjour, cuisine ouverte, suite, salle de bain, terrasse) est inspectable en volume et en photographie.',
-    metric: '6 zones documentées',
+      'Chaque zone de l’appartement (entrée, séjour, cuisine ouverte, chambre, salle de bain, terrasse et façade) est documentée en vue panoramique reliée par points de passage.',
+    metric: '7 pièces reliées',
   },
 ];

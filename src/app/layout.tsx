@@ -32,16 +32,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://younes15-reda.github.io'),
   title: {
-    default: 'El Bahia Architecture | Sélection Résidentielle & Visite 3D à Oran',
+    default: 'El Bahia Architecture | Sélection Résidentielle & Visite Photo à Oran',
     template: '%s | El Bahia Architecture Oran',
   },
   description:
-    'Prototype vitrine front-end dédié à l’architecture résidentielle à Oran : visite interactive 3D, fiches techniques et estimation indicative.',
+    'Prototype vitrine front-end dédié à l’architecture résidentielle à Oran : visite photo panoramique pièce par pièce, fiches techniques et simulateur indicatif.',
   keywords: [
     'Architecture Oran',
     'Appartement Canastel',
     'Penthouse Akid Lotfi',
-    'Visite 3D appartement',
+    'Visite photo interactive appartement',
     'Prototype immobilier Oran',
   ],
   icons: {
@@ -53,23 +53,23 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fr_DZ',
     siteName: 'El Bahia Architecture (Démo)',
-    title: 'El Bahia Architecture | Sélection Résidentielle & Visite 3D à Oran',
+    title: 'El Bahia Architecture | Sélection Résidentielle & Visite Photo à Oran',
     description:
-      'Villas côtières à Canastel, appartements à Akid Lotfi et maquette 3D interactive pièce par pièce.',
+      'Villas côtières à Canastel, appartements à Akid Lotfi et visite photo panoramique pièce par pièce.',
     images: [
       {
         url: '/prototype-pour-agence-immobili-re/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'El Bahia Architecture — Maquette 3D et résidences côtières à Oran',
+        alt: 'El Bahia Architecture — Résidences contemporaines et visite photo à Oran',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'El Bahia Architecture | Sélection Résidentielle & Visite 3D à Oran',
+    title: 'El Bahia Architecture | Sélection Résidentielle & Visite Photo à Oran',
     description:
-      'Villas côtières à Canastel, appartements à Akid Lotfi et visite 3D interactive.',
+      'Villas côtières à Canastel, appartements à Akid Lotfi et visite photo panoramique.',
     images: ['/prototype-pour-agence-immobili-re/og-image.jpg'],
   },
 };
@@ -79,7 +79,7 @@ const realEstateAgentJsonLd = {
   '@type': 'RealEstateAgent',
   name: 'El Bahia Architecture (Prototype Démo)',
   description:
-    'Prototype front-end de présentation résidentielle à Oran avec simulateur architectural 3D interactif.',
+    'Prototype front-end de présentation résidentielle à Oran avec visite photo interactive pièce par pièce.',
   email: 'contact@exemple.invalid',
   telephone: '+213 00 00 00 00',
   image: '/prototype-pour-agence-immobili-re/og-image.jpg',
@@ -110,6 +110,22 @@ export default function RootLayout({
       className={`dark scroll-smooth ${manrope.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/prototype-pour-agence-immobili-re/images/hero-villa-mobile.webp"
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/prototype-pour-agence-immobili-re/images/hero-villa.webp"
+          media="(min-width: 768px)"
+          fetchPriority="high"
+        />
+      </head>
       <body className="bg-cream-100 dark:bg-dark-900 text-dark-900 dark:text-cream-100 antialiased selection:bg-terracotta-500 selection:text-white flex flex-col min-h-[100svh]">
         <script
           type="application/ld+json"
